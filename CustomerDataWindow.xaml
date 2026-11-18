@@ -1,0 +1,64 @@
+<Window x:Class="FvCad.CustomerDataWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dati Cliente - FV Cad"
+        Width="520" SizeToContent="Height" MinWidth="460"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        FontFamily="Arial" Background="#F1F5F9">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Dati Cliente" FontSize="21" FontWeight="Bold"
+                   Foreground="#1E293B" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="1" Text="Informazioni sul cliente e sul cantiere."
+                   Foreground="#64748B" Margin="0,0,0,16"/>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Committente / Cliente" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="CommittenteClienteBox" Height="30" VerticalContentAlignment="Center"
+                     MaxLength="200"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock Text="Indirizzo Cantiere" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="IndirizzoCantiereBox" Height="30" VerticalContentAlignment="Center"
+                     MaxLength="500"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <TextBlock Text="Referente" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ReferenteBox" Height="30" VerticalContentAlignment="Center"
+                     MaxLength="200"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Margin="0,0,0,10">
+            <TextBlock Text="Contatto Referente" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ContattoReferenteBox" Height="30" VerticalContentAlignment="Center"
+                     MaxLength="200"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Margin="0,0,0,18">
+            <TextBlock Text="Codice POD" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="CodicePodBox" Height="30" VerticalContentAlignment="Center"
+                     MaxLength="100"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="7" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Annulla" IsCancel="True" MinWidth="90" Padding="12,7"
+                        Margin="0,0,8,0"/>
+                <Button x:Name="ConfirmButton" Content="Salva" IsDefault="True" MinWidth="90"
+                        Padding="12,7" Click="Save_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

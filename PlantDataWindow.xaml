@@ -1,0 +1,64 @@
+<Window x:Class="FvCad.PlantDataWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dati Impianto - FV Cad"
+        Width="520" SizeToContent="Height" MinWidth="460"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        FontFamily="Arial" Background="#F1F5F9">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Dati Impianto" FontSize="21" FontWeight="Bold"
+                   Foreground="#1E293B" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="1" Text="Configurazione dell'impianto fotovoltaico."
+                   Foreground="#64748B" Margin="0,0,0,16"/>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock FontWeight="Bold" Margin="0,0,0,4">
+                N° Inverter <Run Foreground="Firebrick" Text="*"/>
+            </TextBlock>
+            <TextBox x:Name="NumeroInverterBox" Height="30" VerticalContentAlignment="Center"
+                     MaxLength="3"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock FontWeight="Bold" Margin="0,0,0,4">
+                Tipologia Impianto <Run Foreground="Firebrick" Text="*"/>
+            </TextBlock>
+            <ComboBox x:Name="TipologiaImpiantoCombo" Height="30" VerticalContentAlignment="Center">
+                <ComboBoxItem Content="Nuovo" IsSelected="True"/>
+                <ComboBoxItem Content="Ampliamento"/>
+                <ComboBoxItem Content="Revamping"/>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <TextBlock Text="Data Inizio Lavori" FontWeight="Bold" Margin="0,0,0,4"/>
+            <DatePicker x:Name="DataInizioLavoriPicker" SelectedDateFormat="Short"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Margin="0,0,0,18">
+            <TextBlock Text="Data Fine Lavori" FontWeight="Bold" Margin="0,0,0,4"/>
+            <DatePicker x:Name="DataFineLavoriPicker" SelectedDateFormat="Short"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="6" LastChildFill="False">
+            <TextBlock Text="* Campo obbligatorio" Foreground="#64748B"
+                       VerticalAlignment="Center"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Annulla" IsCancel="True" MinWidth="90" Padding="12,7"
+                        Margin="0,0,8,0"/>
+                <Button x:Name="ConfirmButton" Content="Salva" IsDefault="True" MinWidth="90"
+                        Padding="12,7" Click="Save_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

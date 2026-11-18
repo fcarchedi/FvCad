@@ -1,0 +1,276 @@
+<Window x:Class="FvCad.UserManualWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manuale Utente - FV Cad"
+        Width="1050" Height="820" MinWidth="760" MinHeight="600"
+        WindowStartupLocation="CenterOwner" FontFamily="Arial"
+        Background="#F1F5F9">
+    <Window.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Margin" Value="2,14,0,8"/>
+        </Style>
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D8E0EA"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+        <Style x:Key="HighlightControl" TargetType="Border">
+            <Setter Property="Background" Value="#FEF3C7"/>
+            <Setter Property="BorderBrush" Value="#D97706"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Margin" Value="0,2,7,2"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
+            <StackPanel>
+                <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="FV Cad 1.3.2 · Rilascio 06/11/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                           Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="900">
+                <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1"
+                        CornerRadius="6" Padding="16" Margin="0,0,0,16">
+                    <TextBlock TextWrapping="Wrap" Foreground="#1E293B" FontSize="14">
+                        <Run FontWeight="Bold" Text="In breve: "/>
+                        <Run Text="crea i pannelli, scegli un MPPT, collega in sequenza i pannelli della stringa e salva il progetto. I controlli sono nella barra a sinistra; il layout si modifica nell’area di lavoro a destra."/>
+                    </TextBlock>
+                </Border>
+
+                <TextBlock Text="1. Orientarsi nell’app" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="In alto trovi i menu File, Visualizzazione e Info. Nel menu Visualizzazione trovi Indietro/Annulla, che annulla le modifiche recenti. Sopra l’area di lavoro ci sono le schede, una per ogni inverter: ciascuna conserva il proprio layout, i propri MPPT e le proprie net. Nella barra laterale trovi prima DATI INVERTER, poi MPPT, PANNELLI e DATI PANNELLO."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="DATI INVERTER mostra Nome (precompilato come Inverter 1, Inverter 2 e così via), Marca, Modello, Potenza Nominale, Serial Number e Accumulo presente. Dopo aver modificato i dati premi Applica dati inverter. Se Accumulo presente è selezionato, premi Dettagli accumulo per configurare l'accumulo: inserisci il numero di BMS (0 se non presenti), poi per ogni BMS specifica Marca, Modello, S/N e il numero di moduli batteria. Se N° BMS è 0, inserisci direttamente il numero di moduli batteria senza BMS. Per ogni modulo batteria inserisci Marca, Modello, Potenza (KW) e S/N."/>
+                        <Border Background="#F8FAFC" BorderBrush="#D8E0EA" BorderThickness="1"
+                                CornerRadius="5" Padding="12" Margin="0,12,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="190"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                            CornerRadius="4" Padding="8" Margin="0,0,0,8">
+                                        <TextBlock Text="DATI INVERTER · specifiche e accumulo" FontWeight="Bold" Foreground="#1E293B"/>
+                                    </Border>
+                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                            CornerRadius="4" Padding="8" Margin="0,0,0,8">
+                                        <TextBlock Text="MPPT · selezione e net" FontWeight="Bold" Foreground="#1E293B"/>
+                                    </Border>
+                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                            CornerRadius="4" Padding="8" Margin="0,0,0,8">
+                                        <TextBlock Text="PANNELLI · crea pannelli" FontWeight="Bold" Foreground="#1E293B"/>
+                                    </Border>
+                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                            CornerRadius="4" Padding="8">
+                                        <TextBlock Text="DATI PANNELLO · modifica" FontWeight="Bold" Foreground="#1E293B"/>
+                                    </Border>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="White" BorderBrush="#C3D0E0"
+                                        BorderThickness="1" CornerRadius="4" Padding="12" Margin="12,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="AREA DI LAVORO" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,10"/>
+                                        <UniformGrid Columns="4">
+                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                                <TextBlock Text="Pannello 1" TextAlignment="Center"/>
+                                            </Border>
+                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                                <TextBlock Text="Pannello 2" TextAlignment="Center"/>
+                                            </Border>
+                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                                <TextBlock Text="Pannello 3" TextAlignment="Center"/>
+                                            </Border>
+                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                                <TextBlock Text="Pannello 4" TextAlignment="Center"/>
+                                            </Border>
+                                        </UniformGrid>
+                                        <TextBlock Text="Schema illustrativo: i pannelli reali sono trascinabili e collegabili."
+                                                   FontSize="11" Foreground="#64748B" Margin="0,7,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="2. Creare il layout" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Seleziona prima la scheda dell’inverter su cui vuoi lavorare: ogni inverter ha il proprio layout e le proprie impostazioni MPPT. Nella sezione PANNELLI imposta le dimensioni predefinite in centimetri e la potenza in watt. I valori iniziali sono 113 × 210 cm e 500 W. Questi valori vengono usati per i nuovi pannelli e per le nuove griglie."/>
+                        <WrapPanel Margin="0,12,0,8">
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Colonne: 4"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Righe: 2"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Aggiungi griglia"/></Border>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Per creare più pannelli insieme, inserisci righe e colonne e premi Aggiungi griglia. Per crearne uno solo, premi Aggiungi un pannello. I nuovi pannelli e le nuove griglie vengono aggiunti sotto quelli già presenti. L’area di disegno si adatta automaticamente alle dimensioni e alla posizione dei pannelli, anche dopo averli spostati. Puoi trascinare i pannelli nell’area di lavoro; il numero mostrato in basso indica quanti pannelli sono presenti."/>
+                        <TextBlock Text="Esempio: con 4 colonne e 2 righe, Aggiungi griglia crea 8 pannelli."
+                                   FontWeight="Bold" Foreground="#2563EB" Margin="0,9,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="3. Selezionare e modificare i pannelli" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Clicca un pannello per selezionarlo. Nel riquadro DATI PANNELLO puoi vedere e modificare larghezza, altezza, potenza e S/N; etichetta e MPPT sono gestiti automaticamente. Il riquadro resta sempre visibile e i comandi sono attivi quando c’è una selezione. Selezionando più pannelli, i campi mostrano il valore comune oppure “-” quando i valori differiscono. Puoi modificare uno o più campi e premere Applica modifiche: vengono aggiornati su tutti i pannelli selezionati solo i campi modificati."/>
+                        <TextBlock Text="Per selezionare più pannelli, tieni premuto Ctrl e clicca i pannelli oppure trascina il mouse su uno spazio vuoto per creare una selezione rettangolare."
+                                   TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"/>
+                        <WrapPanel Margin="0,12,0,0">
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Applica modifiche"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Elimina selezione"/></Border>
+                        </WrapPanel>
+                        <TextBlock Text="Per spostare più pannelli insieme, dopo averli selezionati trascinane uno direttamente: tutti si muovono mantenendo le posizioni relative. Elimina selezione rimuove il singolo pannello o tutti quelli selezionati. Usa Visualizzazione → Indietro/Annulla per annullare una modifica; il comando si attiva quando la cronologia contiene un’azione da annullare."
+                                   TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="4. Assegnare un MPPT e disegnare la net" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Nel riquadro MPPT della scheda inverter attiva seleziona un MPPT dal menu. “-” significa che non è selezionato alcun MPPT; in questo stato i comandi net e registrazione S/N non sono disponibili. Imposta Numero MPPT e premi Applica per cambiare quanti MPPT sono configurati per quell’inverter."/>
+                        <WrapPanel Margin="0,10,0,6">
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="MPPT 1"/></Border>
+                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Disegna net MPPT selezionato"/></Border>
+                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="clic sui pannelli in sequenza"/></Border>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Scegli l’MPPT e premi Disegna net MPPT selezionato. Poi clicca i pannelli nell’ordine del collegamento: devono essere almeno due e vengono assegnati all’MPPT selezionato. Il pulsante cambia in Termina net; clicca il pannello finale due volte oppure premi Termina net. Se termini con meno di due pannelli, la modalità si chiude ma la net non viene salvata."/>
+                        <Border Background="#F8FAFC" BorderBrush="#D8E0EA" BorderThickness="1"
+                                CornerRadius="5" Padding="12" Margin="0,10,0,0">
+                            <StackPanel>
+                                <TextBlock Text="ESEMPIO DI SEQUENZA" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,7"/>
+                                <WrapPanel HorizontalAlignment="Center">
+                                    <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
+                                        <TextBlock Text="START · 1" FontWeight="Bold"/>
+                                    </Border>
+                                    <TextBlock Text="→" FontSize="20" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                    <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
+                                        <TextBlock Text="2"/>
+                                    </Border>
+                                    <TextBlock Text="→" FontSize="20" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                    <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
+                                        <TextBlock Text="STOP · 3" FontWeight="Bold"/>
+                                    </Border>
+                                </WrapPanel>
+                                <TextBlock Text="Schema illustrativo: l’ordine dei clic determina la numerazione dei pannelli nella net."
+                                           FontSize="11" Foreground="#64748B" TextAlignment="Center" Margin="0,7,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,10,0,0">
+                            <Run FontWeight="Bold" Text="Modificare una net in disegno: "/>
+                            <Run Text="clic destro su un pannello già inserito rimuove da quel punto in poi il collegamento e azzera l’MPPT dei pannelli rimossi. Il clic destro non modifica le net quando non sei in modalità disegno."/>
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,7,0,0">
+                            <Run FontWeight="Bold" Text="Eliminare una net salvata: "/>
+                            <Run Text="se l’MPPT selezionato possiede già una net, il pulsante diventa Elimina net MPPT selezionato. Eliminando la net, viene azzerata anche l’assegnazione MPPT dei pannelli che ne facevano parte."/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="5. Registrare i Serial Number" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="La registrazione S/N è disponibile solo per un MPPT con net salvata. Seleziona quell’MPPT e premi Registra S/N. Seleziona il pannello iniziale, inserisci o scansiona il seriale nel campo Serial Number e premi Invio: il cursore passa al pannello successivo della net. La registrazione termina dopo l’ultimo pannello e compare un avviso di completamento."/>
+                        <WrapPanel Margin="0,10,0,0">
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Registra S/N"/></Border>
+                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="seleziona pannello"/></Border>
+                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="inserisci S/N + Invio"/></Border>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,9,0,0"
+                                   Text="Premi Stop Registrazione S/N per interrompere manualmente. Un seriale duplicato mostra il MPPT e il numero del pannello che lo usa: Ripeti registrazione S/N torna al campo per correggere il valore; Usa S/N duplicato conferma l’inserimento."/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="6. Etichette e informazioni visibili" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Le etichette sono generate dai dati della net: M, MPPT a 3 cifre e numero pannello a 3 cifre. Per esempio, MPPT 3 e pannello 12 producono M003012. Finché il pannello non ha un numero nella net, l’etichetta mostra “-”."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Nel menu Visualizzazione puoi mostrare o nascondere dimensioni, potenza, etichetta, S/N, numero MPPT e numero pannello. Le dimensioni sono nascoste all’avvio e si attivano da Mostra Dimensioni. I pannelli hanno riempimento grigio scuro e scritte bianche: ETICHETTA è in testa e mostra “-” se non è ancora definita; larghezza e altezza, quando visibili, sono nelle ultime due righe. START e STOP sono mostrati in alto nel pannello. Usa Zoom per ingrandire, ridurre o tornare al 100%."/>
+                        <WrapPanel Margin="0,10,0,0">
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Visualizzazione"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra Dimensioni"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra Potenza"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra Etichetta"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra S/N"/></Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="7. Salvare e esportare" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="File"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Nuovo Progetto"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Apri Progetto"/></Border>
+                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Salva Progetto"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Modifica dati"/></Border>
+                            <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Esporta..."/></Border>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Nuovo Progetto e il primo avvio aprono il modulo dati. Nome Progetto e Data Progetto sono obbligatori; la data è precompilata con quella odierna. Dal modulo puoi anche premere Apri Progetto per caricare direttamente un progetto esistente; se annulli la scelta del file, torni al modulo dati. Usa File → Dati Progetto per modificare nome e data. Usa File → Dati Cliente per inserire Committente/Cliente, Indirizzo Cantiere, Referente, Contatto Referente e Codice POD. Usa File → Dati Impianto per configurare il numero di inverter, la tipologia (Nuovo, Ampliamento o Revamping) e le date di inizio e fine lavori. Aggiungendo inverter si creano nuove schede; se rimuovi inverter che contengono dati o pannelli, l’app chiede conferma. I progetti creati con versioni precedenti, privi dei dati inverter, non vengono aperti. Se annulli, i dati non cambiano. Apri Progetto carica un progetto FV Cad compatibile; Salva Progetto conserva layout e dati nel formato FV Cad. Con File → Importa... → Datasheet in PDF puoi allegare uno o più documenti PDF al progetto: vengono salvati nel file FV Cad e accodati in fondo alle esportazioni PDF del layout e dei dettagli. Da Visualizzazione → Apri Lista Allegati vedi gli allegati caricati e puoi rimuoverli. Nel sottomenu File → Esporta... trovi Layout in PDF, Dettagli in PDF e Dettagli in XLSX. Le esportazioni PDF includono una pagina per ogni inverter con il relativo layout o dettaglio; il layout riporta l’intera area di disegno e il cartiglio tecnico. L’esportazione XLSX crea un foglio distinto per ogni inverter. I dati del progetto e dell’inverter (marca, modello, potenza nominale, serial number e batterie) sono riportati in ciascuna pagina o foglio dei dettagli; se sono presenti moduli di accumulo, vengono elencati con la somma delle potenze. Il riepilogo degli MPPT, con conteggio pannelli e potenza totale, è riportato prima della tabella. Nel PDF del layout, il cartiglio tecnico in basso a destra include anche i dati dell’inverter. Per i PDF scegli il nome e la cartella di destinazione nella finestra Salva con nome: il documento viene generato direttamente senza aprire le impostazioni di stampa. Le tabelle dei dettagli includono etichetta, MPPT, numero pannello, serial number e potenza."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Se chiudi l’app con modifiche non salvate, puoi scegliere Sì per salvarle e chiudere, No per uscire comunque senza salvare oppure Annulla per tornare al progetto. Se il salvataggio viene annullato o non riesce, l’app resta aperta."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="La barra in basso mostra l’esito delle operazioni. Se un comando è disabilitato, controlla che siano selezionati pannelli o MPPT e che sia stata disegnata la net richiesta."/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Promemoria rapido" Style="{StaticResource SectionTitle}"/>
+                <Border Background="#FFFBEB" BorderBrush="#FCD34D" BorderThickness="1"
+                        CornerRadius="6" Padding="16" Margin="0,0,0,18">
+                    <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#78350F">
+                        <Run FontWeight="Bold" Text="Sequenza consigliata: "/>
+                        <Run Text="1) crea i pannelli; 2) seleziona un MPPT; 3) disegna e termina la net; 4) registra i S/N; 5) salva il progetto; 6) esporta layout o dettagli."/>
+                    </TextBlock>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#D8E0EA"
+                BorderThickness="0,1,0,0" Padding="16,10">
+            <DockPanel LastChildFill="False">
+                <Button DockPanel.Dock="Right" Content="Chiudi" IsCancel="True" Padding="10,4"
+                        FontSize="11" MinWidth="0"/>
+                <TextBlock Text="FV Cad · Manuale Utente" Foreground="#64748B" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
