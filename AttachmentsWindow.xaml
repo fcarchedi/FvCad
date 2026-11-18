@@ -12,7 +12,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Datasheet allegati al progetto" FontSize="18" FontWeight="Bold"
+        <TextBlock Text="Allegati al progetto" FontSize="18" FontWeight="Bold"
                    Foreground="#1E293B" Margin="0,0,0,12"/>
 
         <Border Grid.Row="1" Background="White" BorderBrush="#D8E0EA" BorderThickness="1"

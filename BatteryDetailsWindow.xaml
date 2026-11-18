@@ -18,18 +18,17 @@
 
         <Border Grid.Row="1" Background="White" BorderBrush="#D8E0EA" BorderThickness="1"
                 CornerRadius="5" Padding="12" Margin="0,0,0,12">
-            <StackPanel>
-                <DockPanel Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
                     <TextBlock Text="N° BMS" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <TextBox x:Name="BmsCountBox" Width="60" VerticalContentAlignment="Center"
-                             TextChanged="BmsCount_Changed"/>
-                    <Button Content="Applica" Click="ApplyBmsCount_Click" Padding="10,5" Margin="8,0,0,0"/>
-                </DockPanel>
-                <DockPanel x:Name="BatteriesWithoutBmsPanel" Visibility="Collapsed">
+                    <TextBox x:Name="BmsCountBox" Width="60" VerticalContentAlignment="Center"/>
+                    <Button Content="Applica" Click="ApplyBmsCount_Click" Padding="6,2" Height="26" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel x:Name="BatteriesWithoutBmsPanel" Orientation="Horizontal" IsEnabled="False" Margin="20,0,0,0">
                     <TextBlock Text="N° Moduli Batteria Senza BMS" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <TextBox x:Name="BatteriesWithoutBmsCountBox" Width="60" VerticalContentAlignment="Center"/>
-                    <Button Content="Applica" Click="ApplyBatteriesWithoutBmsCount_Click" Padding="10,5" Margin="8,0,0,0"/>
-                </DockPanel>
+                    <Button Content="Applica" Click="ApplyBatteriesWithoutBmsCount_Click" Padding="6,2" Height="26" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
             </StackPanel>
         </Border>
 
@@ -39,7 +38,7 @@
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Content="Annulla" IsCancel="True" MinWidth="90" Padding="12,7" Margin="0,0,8,0"/>
-            <Button Content="Salva" IsDefault="True" MinWidth="90" Padding="12,7" Click="Save_Click"/>
+            <Button x:Name="SaveButton" Content="Salva" IsDefault="True" IsEnabled="False" MinWidth="90" Padding="12,7" Click="Save_Click"/>
         </StackPanel>
     </Grid>
 </Window>

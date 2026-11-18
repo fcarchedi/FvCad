@@ -20,23 +20,29 @@
                         <MenuItem Header="Nuovo Progetto" Click="NewProject_Click"/>
                         <MenuItem Header="Apri Progetto" Click="OpenProject_Click"/>
                         <MenuItem Header="Salva Progetto" Click="SaveProject_Click"/>
+                    </MenuItem>
+                    <MenuItem Header="_Dati">
                         <MenuItem Header="Dati Progetto" Click="EditProjectDetails_Click"/>
                         <MenuItem Header="Dati Cliente" Click="CustomerData_Click"/>
                         <MenuItem Header="Dati Impianto" Click="PlantData_Click"/>
-                        <Separator/>
+                        <MenuItem Header="Dati Aggiuntivi" Click="AdditionalData_Click"/>
+                    </MenuItem>
+                    <MenuItem Header="_Progetto">
                         <MenuItem Header="Importa...">
                             <MenuItem Header="Datasheet in PDF..." Click="ImportDatasheet_Click"/>
+                            <MenuItem Header="Immagine..." Click="ImportImage_Click"/>
                         </MenuItem>
                         <MenuItem Header="Esporta...">
                             <MenuItem Header="Layout in PDF..." Click="ExportPdf_Click"/>
                             <MenuItem Header="Dettagli in PDF..." Click="ExportDetailsPdf_Click"/>
                             <MenuItem Header="Dettagli in XLSX..." Click="ExportDetailsXlsx_Click"/>
                         </MenuItem>
+                        <Separator/>
+                        <MenuItem Header="Apri Lista Allegati" Click="OpenAttachments_Click"/>
                     </MenuItem>
                     <MenuItem Header="_Visualizzazione">
                         <MenuItem x:Name="UndoButton" Header="Indietro/Annulla" Click="Undo_Click"
                                   IsEnabled="False" StaysOpenOnClick="True"/>
-                        <MenuItem Header="Apri Lista Allegati" Click="OpenAttachments_Click"/>
                         <Separator/>
                         <MenuItem Header="Zoom">
                             <MenuItem Header="Ingrandisci" Click="ZoomIn_Click" StaysOpenOnClick="True"/>
@@ -126,7 +132,7 @@
                                 <Button Content="Applica" Click="ApplyMpptCount_Click" Padding="8,4"/>
                             </DockPanel>
                             <TextBlock Text="MPPT selezionato" FontWeight="Bold" Margin="0,9,0,5"/>
-                            <ComboBox x:Name="MpptCombo" SelectionChanged="MpptCombo_SelectionChanged" Height="30"/>
+                            <ComboBox x:Name="MpptCombo" SelectionChanged="MpptCombo_SelectionChanged"/>
                             <Button x:Name="NetModeButton" Content="Disegna net MPPT selezionato" Click="NetModeButton_Click" Margin="0,10,0,0" Padding="8,7"/>
                             <Button x:Name="SerialRecordingButton" Content="Registra S/N" Click="SerialRecordingButton_Click" Margin="0,6,0,0" Padding="8,7"/>
                             <TextBlock x:Name="NetHint" Text="Seleziona l’MPPT e avvia il disegno." TextWrapping="Wrap" Foreground="#64748B" FontSize="11" Margin="0,8,0,0"/>

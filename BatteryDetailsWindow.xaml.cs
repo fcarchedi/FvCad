@@ -53,14 +53,6 @@ public partial class BatteryDetailsWindow : Window
 
         BmsCountBox.Text = BmsList.Count.ToString(CultureInfo.CurrentCulture);
         BatteriesWithoutBmsCountBox.Text = BatteriesWithoutBms.Count.ToString(CultureInfo.CurrentCulture);
-        UpdateVisibility();
-        BuildContent();
-    }
-
-    private void UpdateVisibility()
-    {
-        var hasBms = BmsList.Count > 0;
-        BatteriesWithoutBmsPanel.Visibility = hasBms ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void BuildContent()
@@ -73,11 +65,6 @@ public partial class BatteryDetailsWindow : Window
         {
             BuildBatteriesWithoutBmsRows();
         }
-    }
-
-    private void BmsCount_Changed(object sender, TextChangedEventArgs e)
-    {
-        // Abilita il pulsante Applica solo se il valore è valido
     }
 
     private void ApplyBmsCount_Click(object sender, RoutedEventArgs e)
@@ -106,8 +93,9 @@ public partial class BatteryDetailsWindow : Window
             BmsList.RemoveAt(BmsList.Count - 1);
         }
 
-        UpdateVisibility();
+        BatteriesWithoutBmsPanel.IsEnabled = count == 0;
         BuildContent();
+        SaveButton.IsEnabled = true;
     }
 
     private void ApplyBatteriesWithoutBmsCount_Click(object sender, RoutedEventArgs e)
@@ -247,7 +235,6 @@ public partial class BatteryDetailsWindow : Window
         {
             Text = bms.Batteries.Count.ToString(CultureInfo.CurrentCulture),
             Width = 60,
-            Height = 28,
             VerticalContentAlignment = VerticalAlignment.Center,
             Margin = new Thickness(0, 0, 8, 0)
         };
@@ -257,8 +244,9 @@ public partial class BatteryDetailsWindow : Window
         var applyBatteryCountBtn = new Button
         {
             Content = "Applica",
-            Padding = new Thickness(10, 5, 10, 5),
-            Height = 28
+            Padding = new Thickness(6, 2, 6, 2),
+            Height = 26,
+            VerticalAlignment = VerticalAlignment.Center
         };
         Grid.SetColumn(applyBatteryCountBtn, 2);
         batteryCountGrid.Children.Add(applyBatteryCountBtn);
@@ -376,7 +364,6 @@ public partial class BatteryDetailsWindow : Window
         var textBox = new TextBox
         {
             Text = value,
-            Height = 28,
             VerticalContentAlignment = VerticalAlignment.Center
         };
         fieldPanel.Children.Add(textBox);

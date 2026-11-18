@@ -17,6 +17,7 @@ public sealed class ProjectData
     public DateTime? DataFineLavori { get; set; }
     public List<InverterData> Inverters { get; set; } = [];
     public List<AttachmentData> Attachments { get; set; } = [];
+    public List<AdditionalDataEntry> AdditionalData { get; set; } = [];
 
     [JsonIgnore]
     public int ActiveInverterIndex { get; set; }
@@ -40,6 +41,12 @@ public sealed class ProjectData
     public List<PanelData> Panels { get => ActiveInverter.Panels; set => ActiveInverter.Panels = value; }
     [JsonIgnore]
     public List<NetData> Nets { get => ActiveInverter.Nets; set => ActiveInverter.Nets = value; }
+}
+
+public sealed record AdditionalDataEntry
+{
+    public string Dato { get; set; } = "";
+    public string Valore { get; set; } = "";
 }
 
 public sealed class InverterData

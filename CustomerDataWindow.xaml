@@ -24,31 +24,31 @@
 
         <StackPanel Grid.Row="2" Margin="0,0,0,10">
             <TextBlock Text="Committente / Cliente" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBox x:Name="CommittenteClienteBox" Height="30" VerticalContentAlignment="Center"
+            <TextBox x:Name="CommittenteClienteBox" VerticalContentAlignment="Center"
                      MaxLength="200"/>
         </StackPanel>
 
         <StackPanel Grid.Row="3" Margin="0,0,0,10">
             <TextBlock Text="Indirizzo Cantiere" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBox x:Name="IndirizzoCantiereBox" Height="30" VerticalContentAlignment="Center"
+            <TextBox x:Name="IndirizzoCantiereBox" VerticalContentAlignment="Center"
                      MaxLength="500"/>
         </StackPanel>
 
         <StackPanel Grid.Row="4" Margin="0,0,0,10">
             <TextBlock Text="Referente" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBox x:Name="ReferenteBox" Height="30" VerticalContentAlignment="Center"
+            <TextBox x:Name="ReferenteBox" VerticalContentAlignment="Center"
                      MaxLength="200"/>
         </StackPanel>
 
         <StackPanel Grid.Row="5" Margin="0,0,0,10">
             <TextBlock Text="Contatto Referente" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBox x:Name="ContattoReferenteBox" Height="30" VerticalContentAlignment="Center"
+            <TextBox x:Name="ContattoReferenteBox" VerticalContentAlignment="Center"
                      MaxLength="200"/>
         </StackPanel>
 
         <StackPanel Grid.Row="6" Margin="0,0,0,18">
             <TextBlock Text="Codice POD" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBox x:Name="CodicePodBox" Height="30" VerticalContentAlignment="Center"
+            <TextBox x:Name="CodicePodBox" VerticalContentAlignment="Center"
                      MaxLength="100"/>
         </StackPanel>
 

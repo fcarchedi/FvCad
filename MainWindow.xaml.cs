@@ -535,9 +535,9 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.3.2\n" +
+            "FV Cad - Versione 1.4.0\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
-            "Data di rilascio: 30/10/2026\n" +
+            "Data di rilascio: 18/11/2026\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
             "Informazioni su FV Cad",
             MessageBoxButton.OK,
@@ -2421,6 +2421,30 @@ public partial class MainWindow : Window
         UpdateStatus("Dati cliente aggiornati.");
     }
 
+    private void AdditionalData_Click(object sender, RoutedEventArgs e)
+    {
+        if (!TryApplyPendingPanelChanges() || !TryApplyInverterEditor(showErrors: true))
+        {
+            return;
+        }
+
+        var dialog = new AdditionalDataWindow(_project.AdditionalData) { Owner = this };
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        if (_project.AdditionalData.SequenceEqual(dialog.AdditionalData))
+        {
+            UpdateStatus("I dati aggiuntivi non sono cambiati.");
+            return;
+        }
+
+        RecordUndoSnapshot();
+        _project.AdditionalData = dialog.AdditionalData;
+        UpdateStatus("Dati aggiuntivi aggiornati.");
+    }
+
     private void PlantData_Click(object sender, RoutedEventArgs e)
     {
         if (!TryApplyPendingPanelChanges())
@@ -2723,6 +2747,13 @@ public partial class MainWindow : Window
             }
         }
 
+        if (project.AdditionalData is null ||
+            project.AdditionalData.Any(entry => entry is null || entry.Dato is null || entry.Valore is null))
+        {
+            reason = "Uno o più dati aggiuntivi non sono validi.";
+            return false;
+        }
+
         if (project.Attachments is null ||
             project.Attachments.Any(attachment =>
                 attachment is null ||
@@ -2808,22 +2839,39 @@ public partial class MainWindow : Window
             .Where(panel => panel.Mppt is not null)
             .Sum(panel => panel.Power);
 
+    private (string Heading, (string Label, string Value)[] Fields)[] GetStandardDataSections()
+    {
+        return
+        [
+            ("DATI PROGETTO",
+            [
+                ("NOME PROGETTO", string.IsNullOrWhiteSpace(_project.NomeProgetto) ? "-" : _project.NomeProgetto),
+                ("DATA PROGETTO", _project.DataProgetto.ToString("d", CultureInfo.CurrentCulture))
+            ]),
+            ("DATI CLIENTE",
+            [
+                ("COMMITTENTE / CLIENTE", string.IsNullOrWhiteSpace(_project.CommittenteCliente) ? "-" : _project.CommittenteCliente),
+                ("INDIRIZZO CANTIERE", string.IsNullOrWhiteSpace(_project.IndirizzoCantiere) ? "-" : _project.IndirizzoCantiere),
+                ("REFERENTE", string.IsNullOrWhiteSpace(_project.Referente) ? "-" : _project.Referente),
+                ("CONTATTO REFERENTE", string.IsNullOrWhiteSpace(_project.ContattoReferente) ? "-" : _project.ContattoReferente),
+                ("CODICE POD", string.IsNullOrWhiteSpace(_project.CodicePod) ? "-" : _project.CodicePod)
+            ]),
+            ("DATI IMPIANTO",
+            [
+                ("N° INVERTER", _project.NumeroInverter.ToString(CultureInfo.CurrentCulture)),
+                ("TIPOLOGIA IMPIANTO", _project.TipologiaImpianto),
+                ("DATA INIZIO LAVORI", _project.DataInizioLavori?.ToString("d", CultureInfo.CurrentCulture) ?? "-"),
+                ("DATA FINE LAVORI", _project.DataFineLavori?.ToString("d", CultureInfo.CurrentCulture) ?? "-")
+            ])
+        ];
+    }
+
     private (string Label, string Value)[] GetProjectMetadata(int inverterIndex)
     {
         var inverter = _project.Inverters[inverterIndex];
-        var metadata = new List<(string Label, string Value)>
-        {
-            ("NOME PROGETTO", string.IsNullOrWhiteSpace(_project.NomeProgetto) ? "-" : _project.NomeProgetto),
-            ("DATA PROGETTO", _project.DataProgetto.ToString("d", CultureInfo.CurrentCulture)),
-            ("COMMITTENTE / CLIENTE", string.IsNullOrWhiteSpace(_project.CommittenteCliente) ? "-" : _project.CommittenteCliente),
-            ("INDIRIZZO CANTIERE", string.IsNullOrWhiteSpace(_project.IndirizzoCantiere) ? "-" : _project.IndirizzoCantiere),
-            ("REFERENTE", string.IsNullOrWhiteSpace(_project.Referente) ? "-" : _project.Referente),
-            ("CONTATTO REFERENTE", string.IsNullOrWhiteSpace(_project.ContattoReferente) ? "-" : _project.ContattoReferente),
-            ("CODICE POD", string.IsNullOrWhiteSpace(_project.CodicePod) ? "-" : _project.CodicePod),
-            ("N° INVERTER", _project.NumeroInverter.ToString(CultureInfo.CurrentCulture)),
-            ("TIPOLOGIA IMPIANTO", _project.TipologiaImpianto),
-            ("DATA INIZIO LAVORI", _project.DataInizioLavori?.ToString("d", CultureInfo.CurrentCulture) ?? "-"),
-            ("DATA FINE LAVORI", _project.DataFineLavori?.ToString("d", CultureInfo.CurrentCulture) ?? "-"),
+        var metadata = GetStandardDataSections().SelectMany(section => section.Fields).ToList();
+        metadata.AddRange(
+        [
             ("INVERTER", inverter.Name),
             ("MARCA", string.IsNullOrWhiteSpace(inverter.Brand) ? "-" : inverter.Brand),
             ("MODELLO", string.IsNullOrWhiteSpace(inverter.Model) ? "-" : inverter.Model),
@@ -2833,7 +2881,7 @@ public partial class MainWindow : Window
             ("POTENZA FV (KW)", (GetFvPowerW(inverter) / 1000).ToString("0.##", CultureInfo.CurrentCulture)),
             ("SERIAL NUMBER", string.IsNullOrWhiteSpace(inverter.SerialNumber) ? "-" : inverter.SerialNumber),
             ("ACCUMULO", inverter.HasAccumulo ? "Presente" : "Assente")
-        };
+        ]);
         var totalBatteries = inverter.BmsList.Sum(bms => bms.Batteries.Count) + inverter.BatteriesWithoutBms.Count;
         if (totalBatteries > 0)
         {
@@ -3101,10 +3149,166 @@ public partial class MainWindow : Window
         window.ShowDialog();
     }
 
-    private void AppendAttachments(PdfDocument document)
+    private static bool IsImageAttachment(string fileName) =>
+        System.IO.Path.GetExtension(fileName).ToLowerInvariant() is
+            ".jpg" or ".jpeg" or ".png" or ".bmp" or ".gif" or ".tif" or ".tiff";
+
+    private static BitmapDecoder DecodeAttachmentImage(byte[] content)
+    {
+        using var stream = new MemoryStream(content, writable: false);
+        var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+        if (decoder is not (JpegBitmapDecoder or PngBitmapDecoder or BmpBitmapDecoder or GifBitmapDecoder or TiffBitmapDecoder))
+        {
+            throw new NotSupportedException("Formato immagine non supportato.");
+        }
+
+        return decoder;
+    }
+
+    private static void EncodeAttachmentFrame(BitmapFrame frame, Stream stream)
+    {
+        var bitmap = new FormatConvertedBitmap(frame, PixelFormats.Bgra32, null, 0);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        encoder.Save(stream);
+    }
+
+    private void ImportImage_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Importa immagini",
+            Filter = "Immagini (*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff)|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff",
+            CheckFileExists = true,
+            Multiselect = true
+        };
+        if (dialog.ShowDialog(this) != true)
+        {
+            return;
+        }
+
+        var imported = 0;
+        foreach (var filePath in dialog.FileNames)
+        {
+            try
+            {
+                var fileName = System.IO.Path.GetFileName(filePath);
+                if (!IsImageAttachment(fileName))
+                {
+                    throw new NotSupportedException("Estensione immagine non supportata.");
+                }
+
+                var content = File.ReadAllBytes(filePath);
+                var decoder = DecodeAttachmentImage(content);
+                var frames = decoder is TiffBitmapDecoder ? decoder.Frames : decoder.Frames.Take(1);
+                foreach (var frame in frames)
+                {
+                    using var validationStream = new MemoryStream();
+                    EncodeAttachmentFrame(frame, validationStream);
+                    validationStream.Position = 0;
+                    using var image = XImage.FromStream(validationStream);
+                }
+
+                if (imported == 0)
+                {
+                    RecordUndoSnapshot();
+                }
+
+                var existing = _project.Attachments.FindIndex(attachment =>
+                    string.Equals(attachment.FileName, fileName, StringComparison.OrdinalIgnoreCase));
+                var attachment = new AttachmentData
+                {
+                    FileName = fileName,
+                    ContentBase64 = Convert.ToBase64String(content)
+                };
+                if (existing >= 0)
+                {
+                    _project.Attachments[existing] = attachment;
+                }
+                else
+                {
+                    _project.Attachments.Add(attachment);
+                }
+
+                imported++;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or
+                                       NotSupportedException or ArgumentException or InvalidOperationException or
+                                       PdfSharpException or System.Runtime.InteropServices.COMException)
+            {
+                ShowError($"Impossibile importare \"{System.IO.Path.GetFileName(filePath)}\": {ex.Message}");
+            }
+        }
+
+        if (imported > 0)
+        {
+            UpdateStatus(imported == 1
+                ? "Immagine importata e allegata al progetto."
+                : $"{imported} immagini importate e allegate al progetto.");
+        }
+    }
+
+    private static void AppendImageAttachment(
+        PdfDocument document,
+        byte[] content,
+        List<(MemoryStream Stream, XImage Image)> images)
+    {
+        var decoder = DecodeAttachmentImage(content);
+        var frames = decoder is TiffBitmapDecoder ? decoder.Frames : decoder.Frames.Take(1);
+        foreach (var frame in frames)
+        {
+            var stream = new MemoryStream();
+            var retained = false;
+            try
+            {
+                EncodeAttachmentFrame(frame, stream);
+                stream.Position = 0;
+                var image = XImage.FromStream(stream);
+                images.Add((stream, image));
+                retained = true;
+                var landscape = frame.PixelWidth > frame.PixelHeight;
+                var width = landscape ? A4HeightPoints : A4WidthPoints;
+                var height = landscape ? A4WidthPoints : A4HeightPoints;
+                const double margin = 36;
+                var scale = Math.Min((width - 2 * margin) / frame.PixelWidth, (height - 2 * margin) / frame.PixelHeight);
+                var imageWidth = frame.PixelWidth * scale;
+                var imageHeight = frame.PixelHeight * scale;
+                var page = document.AddPage();
+                page.Width = XUnit.FromPoint(width);
+                page.Height = XUnit.FromPoint(height);
+                using var graphics = XGraphics.FromPdfPage(page);
+                graphics.DrawImage(image, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
+            }
+            finally
+            {
+                if (!retained)
+                {
+                    stream.Dispose();
+                }
+            }
+        }
+    }
+
+    private void AppendAttachments(PdfDocument document, List<(MemoryStream Stream, XImage Image)> images)
     {
         foreach (var attachment in _project.Attachments)
         {
+            if (IsImageAttachment(attachment.FileName))
+            {
+                try
+                {
+                    AppendImageAttachment(document, Convert.FromBase64String(attachment.ContentBase64), images);
+                }
+                catch (Exception ex) when (ex is IOException or FormatException or NotSupportedException or
+                                           ArgumentException or InvalidOperationException or PdfSharpException or
+                                           System.Runtime.InteropServices.COMException)
+                {
+                    throw new InvalidOperationException($"Impossibile allegare \"{attachment.FileName}\": {ex.Message}", ex);
+                }
+
+                continue;
+            }
+
             try
             {
                 using var stream = new MemoryStream(Convert.FromBase64String(attachment.ContentBase64), writable: false);
@@ -3258,6 +3462,95 @@ public partial class MainWindow : Window
         {
             DisposePdfImages(images);
         }
+    }
+
+    private static void AppendFlowDocumentPages(
+        PdfDocument pdfDocument,
+        FlowDocument document,
+        List<(MemoryStream Stream, XImage Image)> images)
+    {
+        var pageWidth = A4WidthPoints / PdfPointsPerInch * WpfDipsPerInch;
+        var pageHeight = A4HeightPoints / PdfPointsPerInch * WpfDipsPerInch;
+        var paginator = ((IDocumentPaginatorSource)document).DocumentPaginator;
+        paginator.PageSize = new Size(pageWidth, pageHeight);
+        paginator.ComputePageCount();
+        for (var pageIndex = 0; pageIndex < paginator.PageCount; pageIndex++)
+        {
+            var pageVisual = paginator.GetPage(pageIndex).Visual;
+            var pageDrawing = new DrawingVisual();
+            using (var drawingContext = pageDrawing.RenderOpen())
+            {
+                var pageBounds = new Rect(0, 0, pageWidth, pageHeight);
+                drawingContext.DrawRectangle(Brushes.White, null, pageBounds);
+                drawingContext.DrawRectangle(
+                    new VisualBrush(pageVisual) { Stretch = Stretch.Fill },
+                    null,
+                    pageBounds);
+            }
+
+            AddJpegPage(
+                pdfDocument,
+                RenderVisualToJpeg(pageDrawing, pageWidth, pageHeight),
+                A4WidthPoints,
+                A4HeightPoints,
+                images);
+        }
+    }
+
+    private void AppendDataSummary(PdfDocument pdfDocument, List<(MemoryStream Stream, XImage Image)> images)
+    {
+        var pageWidth = A4WidthPoints / PdfPointsPerInch * WpfDipsPerInch;
+        var pageHeight = A4HeightPoints / PdfPointsPerInch * WpfDipsPerInch;
+        var document = new FlowDocument
+        {
+            FontFamily = new FontFamily("Arial"),
+            FontSize = 10,
+            PageWidth = pageWidth,
+            PageHeight = pageHeight,
+            PagePadding = new Thickness(32),
+            ColumnWidth = pageWidth - 64
+        };
+        document.Blocks.Add(new Paragraph(new Run("Riepilogo dati"))
+        {
+            FontSize = 16,
+            FontWeight = FontWeights.Bold,
+            Margin = new Thickness(0, 0, 0, 14),
+            KeepWithNext = true
+        });
+
+        var sections = GetStandardDataSections().Append(
+            ("DATI AGGIUNTIVI", _project.AdditionalData
+                .Select(entry => (entry.Dato, entry.Valore)).ToArray()));
+        foreach (var (heading, fields) in sections)
+        {
+            document.Blocks.Add(new Paragraph(new Run(heading))
+            {
+                FontWeight = FontWeights.Bold,
+                Margin = new Thickness(0, 8, 0, 4),
+                KeepWithNext = true
+            });
+            if (fields.Length == 0)
+            {
+                document.Blocks.Add(new Paragraph(new Run("Nessun dato aggiuntivo."))
+                {
+                    Margin = new Thickness(0, 0, 0, 4)
+                });
+                continue;
+            }
+
+            foreach (var (label, value) in fields)
+            {
+                var paragraph = new Paragraph { Margin = new Thickness(0, 0, 0, 4) };
+                paragraph.Inlines.Add(new Run($"{(string.IsNullOrWhiteSpace(label) ? "-" : label)}: ")
+                {
+                    FontWeight = FontWeights.Bold
+                });
+                paragraph.Inlines.Add(new Run(string.IsNullOrWhiteSpace(value) ? "-" : value));
+                document.Blocks.Add(paragraph);
+            }
+        }
+
+        AppendFlowDocumentPages(pdfDocument, document, images);
     }
 
     private void ExportDetailsPdf_Click(object sender, RoutedEventArgs e)
@@ -3433,34 +3726,11 @@ public partial class MainWindow : Window
                 document.Blocks.Add(table);
             }
 
-            var paginator = ((IDocumentPaginatorSource)document).DocumentPaginator;
-            paginator.PageSize = new Size(pageWidth, pageHeight);
-            paginator.ComputePageCount();
             using var pdfDocument = new PdfDocument();
             pdfDocument.Info.Title = $"{GetProjectFileBaseName()} - Dettagli";
-            for (var pageIndex = 0; pageIndex < paginator.PageCount; pageIndex++)
-            {
-                var pageVisual = paginator.GetPage(pageIndex).Visual;
-                var pageDrawing = new DrawingVisual();
-                using (var drawingContext = pageDrawing.RenderOpen())
-                {
-                    var pageBounds = new Rect(0, 0, pageWidth, pageHeight);
-                    drawingContext.DrawRectangle(Brushes.White, null, pageBounds);
-                    drawingContext.DrawRectangle(
-                        new VisualBrush(pageVisual) { Stretch = Stretch.Fill },
-                        null,
-                        pageBounds);
-                }
-
-                AddJpegPage(
-                    pdfDocument,
-                    RenderVisualToJpeg(pageDrawing, pageWidth, pageHeight),
-                    A4WidthPoints,
-                    A4HeightPoints,
-                    images);
-            }
-
-            AppendAttachments(pdfDocument);
+            AppendFlowDocumentPages(pdfDocument, document, images);
+            AppendAttachments(pdfDocument, images);
+            AppendDataSummary(pdfDocument, images);
             SavePdf(pdfDocument, images, dialog.FileName);
             UpdateStatus($"Dettagli esportati in {System.IO.Path.GetFileName(dialog.FileName)}.");
         }
@@ -3555,7 +3825,8 @@ public partial class MainWindow : Window
                 RenderWorkspace();
             }
 
-            AppendAttachments(pdfDocument);
+            AppendAttachments(pdfDocument, images);
+            AppendDataSummary(pdfDocument, images);
             SavePdf(pdfDocument, images, dialog.FileName);
             UpdateStatus($"Layout esportato in {System.IO.Path.GetFileName(dialog.FileName)}.");
         }

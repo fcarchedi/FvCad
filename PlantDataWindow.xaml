@@ -25,7 +25,7 @@
             <TextBlock FontWeight="Bold" Margin="0,0,0,4">
                 N° Inverter <Run Foreground="Firebrick" Text="*"/>
             </TextBlock>
-            <TextBox x:Name="NumeroInverterBox" Height="30" VerticalContentAlignment="Center"
+            <TextBox x:Name="NumeroInverterBox" VerticalContentAlignment="Center"
                      MaxLength="3"/>
         </StackPanel>
 
@@ -33,7 +33,7 @@
             <TextBlock FontWeight="Bold" Margin="0,0,0,4">
                 Tipologia Impianto <Run Foreground="Firebrick" Text="*"/>
             </TextBlock>
-            <ComboBox x:Name="TipologiaImpiantoCombo" Height="30" VerticalContentAlignment="Center">
+            <ComboBox x:Name="TipologiaImpiantoCombo" VerticalContentAlignment="Center">
                 <ComboBoxItem Content="Nuovo" IsSelected="True"/>
                 <ComboBoxItem Content="Ampliamento"/>
                 <ComboBoxItem Content="Revamping"/>
