@@ -28,6 +28,7 @@
         <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}"/>
         <SolidColorBrush x:Key="BodyTextBrush" Color="#475569"/>
         <SolidColorBrush x:Key="WorkspaceBrush" Color="#F4F5F7"/>
+        <SolidColorBrush x:Key="UnassignedPanelBrush" Color="#555555"/>
         <SolidColorBrush x:Key="CardInsetBrush" Color="#F8FAFC"/>
         <SolidColorBrush x:Key="HoverBrush" Color="#EEF4FF"/>
         <SolidColorBrush x:Key="PressedBrush" Color="#DCE9FD"/>

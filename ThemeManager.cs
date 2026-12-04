@@ -67,6 +67,7 @@ internal static class ThemeManager
         Set("BackgroundBrush", dark ? "#17212F" : "#F1F5F9");
         Set("SidebarBrush", dark ? "#202C3C" : "#E8EEF5");
         Set("WorkspaceBrush", dark ? "#1B2635" : "#F4F5F7");
+        Set("UnassignedPanelBrush", dark ? "#707070" : "#555555");
         Set("CardInsetBrush", dark ? "#202C3C" : "#F8FAFC");
         Set("HoverBrush", dark ? "#3A506A" : "#EEF4FF");
         Set("PressedBrush", dark ? "#4A6280" : "#DCE9FD");

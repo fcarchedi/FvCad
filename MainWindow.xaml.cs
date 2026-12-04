@@ -1327,7 +1327,7 @@ public partial class MainWindow : Window
         UpdateDeleteNetButton();
     }
 
-    private void RenderWorkspace()
+    private void RenderWorkspace(bool forPdf = false)
     {
         RefreshPanelLabels();
         WorkspaceCanvas.Children.Clear();
@@ -1343,7 +1343,7 @@ public partial class MainWindow : Window
 
         foreach (var panel in _project.Panels)
         {
-            var border = CreatePanelVisual(panel);
+            var border = CreatePanelVisual(panel, forPdf);
             WorkspaceCanvas.Children.Add(border);
             Canvas.SetLeft(border, panel.X);
             Canvas.SetTop(border, panel.Y);
@@ -1387,7 +1387,7 @@ public partial class MainWindow : Window
         return availableSize / _zoom;
     }
 
-    private Border CreatePanelVisual(PanelData panel)
+    private Border CreatePanelVisual(PanelData panel, bool forPdf)
     {
         var isSelected = _selectedPanelIds.Contains(panel.Id);
         var border = new Border
@@ -1401,6 +1401,11 @@ public partial class MainWindow : Window
             Cursor = _drawingMppt is null ? Cursors.SizeAll : Cursors.Hand,
             Child = BuildPanelContent(panel)
         };
+
+        if (panel.Mppt is null && !forPdf)
+        {
+            border.SetResourceReference(Border.BackgroundProperty, "UnassignedPanelBrush");
+        }
 
         border.MouseLeftButtonDown += Panel_MouseLeftButtonDown;
         border.MouseMove += Panel_MouseMove;
@@ -3609,6 +3614,8 @@ public partial class MainWindow : Window
         {
             FontFamily = new FontFamily("Arial"),
             FontSize = 10,
+            Foreground = Brushes.Black,
+            Background = Brushes.White,
             PageWidth = pageWidth,
             PageHeight = pageHeight,
             PagePadding = new Thickness(32, PdfHeaderHeight, 32, 32),
@@ -3681,6 +3688,8 @@ public partial class MainWindow : Window
             {
                 FontFamily = new FontFamily("Arial"),
                 FontSize = 10,
+                Foreground = Brushes.Black,
+                Background = Brushes.White,
                 PageWidth = pageWidth,
                 PageHeight = pageHeight,
                 PagePadding = new Thickness(32, PdfHeaderHeight, 32, 32),
@@ -3876,7 +3885,7 @@ public partial class MainWindow : Window
                 for (var inverterIndex = 0; inverterIndex < _project.Inverters.Count; inverterIndex++)
                 {
                     _project.ActiveInverterIndex = inverterIndex;
-                    RenderWorkspace();
+                    RenderWorkspace(forPdf: true);
                     WorkspaceCanvas.UpdateLayout();
                     var drawingAreaWidth = WorkspaceCanvas.Width;
                     var drawingAreaHeight = WorkspaceCanvas.Height;
