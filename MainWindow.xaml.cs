@@ -537,7 +537,7 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.5.0\n" +
+            "FV Cad - Versione 1.5.1\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
             "Data di rilascio: 04/12/2026\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
