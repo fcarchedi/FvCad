@@ -4,6 +4,8 @@ namespace FvCad;
 
 public sealed class ProjectData
 {
+    public string? CreatedWithVersion { get; set; }
+    public string? LastSavedWithVersion { get; set; }
     public string NomeProgetto { get; set; } = "";
     public DateTime DataProgetto { get; set; } = DateTime.Today;
     public string CommittenteCliente { get; set; } = "";

@@ -25,6 +25,8 @@ public partial class ProjectDetailsWindow : Window
             Title = "Dati Progetto";
             DialogHeading.Text = "Dati Progetto";
             DialogDescription.Text = "Modifica nome e data del progetto.";
+            DialogDescription.Text += $"\nCreato con: {projectData.CreatedWithVersion ?? "versione non registrata"}" +
+                                      $"; ultimo salvataggio: {projectData.LastSavedWithVersion ?? "versione non registrata"}.";
             ConfirmButton.Content = "Salva";
             OpenProjectButton.Visibility = Visibility.Collapsed;
             NomeProgettoBox.Text = projectData.NomeProgetto;

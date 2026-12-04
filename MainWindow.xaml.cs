@@ -1,9 +1,11 @@
 using Microsoft.Win32;
 using ClosedXML.Excel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Media;
+using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
@@ -535,9 +537,9 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.4.0\n" +
+            "FV Cad - Versione 1.5.0\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
-            "Data di rilascio: 18/11/2026\n" +
+            "Versione in sviluppo\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
             "Informazioni su FV Cad",
             MessageBoxButton.OK,
@@ -2179,7 +2181,17 @@ public partial class MainWindow : Window
             _project.Rows = rows;
             _project.Columns = columns;
             RefreshPanelLabels();
-            File.WriteAllText(targetPath, JsonSerializer.Serialize(_project, JsonOptions));
+            var previousSavedVersion = _project.LastSavedWithVersion;
+            _project.LastSavedWithVersion = AppVersion.Current.ToString(3);
+            try
+            {
+                File.WriteAllText(targetPath, JsonSerializer.Serialize(_project, JsonOptions));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _project.LastSavedWithVersion = previousSavedVersion;
+                throw;
+            }
             _projectPath = targetPath;
             _savedProjectState = SerializeCurrentProjectState();
             Title = $"FV Cad - Layout pannelli - {System.IO.Path.GetFileName(_projectPath)}";
@@ -2221,6 +2233,94 @@ public partial class MainWindow : Window
         }
     }
 
+    private async Task CheckForUpdatesAsync()
+    {
+        var userRequestedUpdate = false;
+        try
+        {
+            var update = await UpdateService.CheckAsync();
+            if (update is null || !IsVisible)
+            {
+                return;
+            }
+
+            var automatic = UpdateService.IsSingleFile && update.AssetUri is not null;
+            var message = automatic
+                ? $"È disponibile FV Cad {update.Version}. Scaricare e installare l'aggiornamento? L'app verrà riavviata."
+                : $"È disponibile FV Cad {update.Version}. Aprire la pagina GitHub per scaricarlo?";
+            if (MessageBox.Show(this, message, "Aggiornamento disponibile",
+                    MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            userRequestedUpdate = true;
+            if (!automatic)
+            {
+                UpdateService.OpenRelease(update.ReleaseUri);
+                return;
+            }
+
+            UpdateStatus("Download dell'aggiornamento in corso...");
+            var installerPath = await UpdateService.DownloadAsync(update);
+            if (!IsVisible)
+            {
+                DeleteDownloadedUpdate(installerPath);
+                return;
+            }
+
+            var closing = new CancelEventArgs();
+            MainWindow_Closing(this, closing);
+            if (closing.Cancel)
+            {
+                DeleteDownloadedUpdate(installerPath);
+                UpdateStatus("Aggiornamento annullato.");
+                return;
+            }
+
+            var currentPath = Environment.ProcessPath ?? throw new InvalidOperationException("Eseguibile corrente non disponibile.");
+            var targetPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(currentPath)!, System.IO.Path.GetFileName(installerPath));
+            if (File.Exists(targetPath))
+            {
+                DeleteDownloadedUpdate(installerPath);
+                throw new IOException($"Il file \"{targetPath}\" esiste già e non verrà sovrascritto.");
+            }
+
+            var id = System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(installerPath)!);
+            using var ready = new EventWaitHandle(false, EventResetMode.ManualReset, $@"Local\FvCadUpdate-{id}");
+            var start = new ProcessStartInfo(installerPath) { UseShellExecute = false };
+            start.ArgumentList.Add("--install-update");
+            start.ArgumentList.Add(Environment.ProcessId.ToString(CultureInfo.InvariantCulture));
+            start.ArgumentList.Add(currentPath);
+            Process.Start(start);
+            if (!ready.WaitOne(TimeSpan.FromSeconds(15)))
+            {
+                throw new InvalidOperationException("Impossibile avviare il programma di aggiornamento.");
+            }
+
+            _skipCloseConfirmation = true;
+            Close();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or InvalidDataException or
+                                   UnauthorizedAccessException or InvalidOperationException or JsonException or
+                                   ArgumentException or Win32Exception or NotSupportedException or KeyNotFoundException)
+        {
+            if (IsVisible)
+            {
+                UpdateStatus($"Controllo aggiornamenti non completato: {ex.Message}");
+                if (userRequestedUpdate)
+                {
+                    ShowError($"Impossibile completare l'aggiornamento: {ex.Message}");
+                }
+            }
+        }
+    }
+
+    private static void DeleteDownloadedUpdate(string installerPath)
+    {
+        Directory.Delete(System.IO.Path.GetDirectoryName(installerPath)!, recursive: true);
+    }
+
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
         while (true)
@@ -2237,6 +2337,7 @@ public partial class MainWindow : Window
             {
                 if (OpenProjectInteractive(confirmReplace: false))
                 {
+                    _ = CheckForUpdatesAsync();
                     return;
                 }
 
@@ -2246,6 +2347,7 @@ public partial class MainWindow : Window
             if (TryBuildProjectDetails(dialog, out var projectDetails))
             {
                 InitializeNewProject(projectDetails);
+                _ = CheckForUpdatesAsync();
                 return;
             }
         }
@@ -2337,6 +2439,7 @@ public partial class MainWindow : Window
 
         projectDetails = new ProjectData
         {
+            CreatedWithVersion = AppVersion.Current.ToString(3),
             NomeProgetto = dialog.NomeProgetto,
             DataProgetto = projectDate,
             NumeroInverter = 1,
@@ -2645,7 +2748,9 @@ public partial class MainWindow : Window
             UpdatePanelEditor();
             RenderWorkspace();
             UpdatePanelCount();
-            UpdateStatus($"Aperto progetto: {System.IO.Path.GetFileName(_projectPath)}.");
+            UpdateStatus($"Aperto progetto: {System.IO.Path.GetFileName(_projectPath)}. " +
+                         $"Creato con: {_project.CreatedWithVersion ?? "versione non registrata"}; " +
+                         $"ultimo salvataggio: {_project.LastSavedWithVersion ?? "versione non registrata"}.");
             _savedProjectState = SerializeCurrentProjectState();
             return true;
         }

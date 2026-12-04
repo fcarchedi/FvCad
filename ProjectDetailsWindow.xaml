@@ -16,7 +16,7 @@
 
         <TextBlock x:Name="DialogHeading" Text="Dati del progetto" FontSize="21" FontWeight="Bold"
                    Foreground="#1E293B" Margin="0,0,0,6"/>
-        <TextBlock x:Name="DialogDescription" Grid.Row="1" Text="Inserisci i dati principali prima di iniziare."
+        <TextBlock x:Name="DialogDescription" Grid.Row="1" Text="Inserisci i dati principali prima di iniziare." TextWrapping="Wrap"
                    Foreground="#64748B" Margin="0,0,0,16"/>
 
         <StackPanel Grid.Row="2" Margin="0,0,0,10">
