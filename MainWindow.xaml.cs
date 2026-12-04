@@ -547,15 +547,7 @@ public partial class MainWindow : Window
 
     private void About_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show(
-            this,
-            $"FV Cad - Versione {AppVersion.Current.ToString(3)}\n" +
-            "Progettazione di layout fotovoltaici.\n\n" +
-            "Data di rilascio: 04/12/2026\n" +
-            "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
-            "Informazioni su FV Cad",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
+        new AboutWindow { Owner = this }.ShowDialog();
     }
 
     private void UserManual_Click(object sender, RoutedEventArgs e)
