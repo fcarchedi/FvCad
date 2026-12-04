@@ -4,7 +4,8 @@
         Title="Dettagli accumulo"
         Width="1100" MinWidth="900" Height="650" MinHeight="450"
         WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
-        FontFamily="Arial" Background="#F1F5F9">
+        FontFamily="Arial" Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
     <Grid Margin="18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -14,9 +15,9 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Dettagli accumulo" FontSize="21" FontWeight="Bold"
-                   Foreground="#1E293B" Margin="0,0,0,12"/>
+                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
 
-        <Border Grid.Row="1" Background="White" BorderBrush="#D8E0EA" BorderThickness="1"
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                 CornerRadius="5" Padding="12" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal">

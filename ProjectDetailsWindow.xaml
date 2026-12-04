@@ -4,7 +4,8 @@
         Title="Dati progetto"
         Width="520" SizeToContent="Height" MinWidth="460"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
-        FontFamily="Arial" Background="#F1F5F9">
+        FontFamily="Arial" Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
     <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -15,13 +16,13 @@
         </Grid.RowDefinitions>
 
         <TextBlock x:Name="DialogHeading" Text="Dati del progetto" FontSize="21" FontWeight="Bold"
-                   Foreground="#1E293B" Margin="0,0,0,6"/>
+                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
         <TextBlock x:Name="DialogDescription" Grid.Row="1" Text="Inserisci i dati principali prima di iniziare." TextWrapping="Wrap"
-                   Foreground="#64748B" Margin="0,0,0,16"/>
+                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
 
         <StackPanel Grid.Row="2" Margin="0,0,0,10">
             <TextBlock FontWeight="Bold" Margin="0,0,0,4">
-                Nome Progetto <Run Foreground="Firebrick" Text="*"/>
+                Nome Progetto <Run Foreground="{DynamicResource RequiredBrush}" Text="*"/>
             </TextBlock>
             <TextBox x:Name="NomeProgettoBox" VerticalContentAlignment="Center"
                      MaxLength="200"/>
@@ -29,7 +30,7 @@
 
         <StackPanel Grid.Row="3" Margin="0,0,0,18">
             <TextBlock FontWeight="Bold" Margin="0,0,0,4">
-                Data Progetto <Run Foreground="Firebrick" Text="*"/>
+                Data Progetto <Run Foreground="{DynamicResource RequiredBrush}" Text="*"/>
             </TextBlock>
             <DatePicker x:Name="DataProgettoPicker" SelectedDateFormat="Short"/>
         </StackPanel>
@@ -43,7 +44,7 @@
                 <Button x:Name="ConfirmButton" Content="Crea Progetto" IsDefault="True" MinWidth="115"
                         Padding="12,7" Click="CreateProject_Click"/>
             </StackPanel>
-            <TextBlock Text="* Campo obbligatorio" Foreground="#64748B"
+            <TextBlock Text="* Campo obbligatorio" Foreground="{DynamicResource TextSecondaryBrush}"
                        VerticalAlignment="Center" Margin="12,0,0,0"/>
         </DockPanel>
     </Grid>

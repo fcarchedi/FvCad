@@ -36,20 +36,21 @@ public partial class AdditionalDataWindow : Window
         grid.Children.Add(datoBox);
         grid.Children.Add(valoreBox);
 
+        var deleteIcon = new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse("M 2,4 L 14,4 M 5,4 L 5,2 L 11,2 L 11,4 M 4,4 L 5,14 L 11,14 L 12,4 M 7,6 L 7,12 M 9,6 L 9,12"),
+            StrokeThickness = 1.5,
+            Width = 16,
+            Height = 16,
+            Stretch = Stretch.Uniform
+        };
+        deleteIcon.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "RequiredBrush");
         var deleteButton = new Button
         {
             ToolTip = "Elimina riga",
             Padding = new Thickness(6),
             VerticalAlignment = VerticalAlignment.Center,
-            Content = new System.Windows.Shapes.Path
-            {
-                Data = Geometry.Parse("M 2,4 L 14,4 M 5,4 L 5,2 L 11,2 L 11,4 M 4,4 L 5,14 L 11,14 L 12,4 M 7,6 L 7,12 M 9,6 L 9,12"),
-                Stroke = Brushes.DarkRed,
-                StrokeThickness = 1.5,
-                Width = 16,
-                Height = 16,
-                Stretch = Stretch.Uniform
-            }
+            Content = deleteIcon
         };
         AutomationProperties.SetName(deleteButton, "Elimina riga");
         Grid.SetColumn(deleteButton, 2);

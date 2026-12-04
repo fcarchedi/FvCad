@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Dati Aggiuntivi - FV Cad"
         Width="700" Height="500" MinWidth="500" MinHeight="300"
-        WindowStartupLocation="CenterOwner" FontFamily="Arial" Background="#F1F5F9">
+        WindowStartupLocation="CenterOwner" FontFamily="Arial" Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
     <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -13,7 +14,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Dati Aggiuntivi" FontSize="21" FontWeight="Bold"
-                   Foreground="#1E293B" Margin="0,0,0,16"/>
+                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
         <Grid Grid.Row="1" Margin="0,0,0,6">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

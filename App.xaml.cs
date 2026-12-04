@@ -21,6 +21,7 @@ public partial class App : Application
         }
 
         base.OnStartup(e);
+        ThemeManager.Initialize();
         new MainWindow().Show();
 
         if (e.Args.Length == 2 && e.Args[0] == "--clean-update" &&

@@ -94,6 +94,7 @@ public partial class MainWindow : Window
         _updatingInverterEditor = true;
         InitializeComponent();
         UpdateWindowTitle();
+        UpdateThemeMenu();
         _updatingInverterEditor = false;
         RebuildInverterTabs();
         UpdateInverterEditor();
@@ -353,9 +354,10 @@ public partial class MainWindow : Window
             SizeToContent = SizeToContent.WidthAndHeight,
             ResizeMode = ResizeMode.NoResize,
             ShowInTaskbar = false,
-            FontFamily = new FontFamily("Arial"),
-            Background = Brushes.White
+            FontFamily = new FontFamily("Arial")
         };
+        confirmation.SetResourceReference(BackgroundProperty, "SurfaceBrush");
+        confirmation.SetResourceReference(ForegroundProperty, "TextPrimaryBrush");
 
         var layout = new StackPanel { MinWidth = 380 };
         layout.Children.Add(new Border
@@ -400,9 +402,10 @@ public partial class MainWindow : Window
             SizeToContent = SizeToContent.WidthAndHeight,
             ResizeMode = ResizeMode.NoResize,
             ShowInTaskbar = false,
-            FontFamily = new FontFamily("Arial"),
-            Background = Brushes.White
+            FontFamily = new FontFamily("Arial")
         };
+        confirmation.SetResourceReference(BackgroundProperty, "SurfaceBrush");
+        confirmation.SetResourceReference(ForegroundProperty, "TextPrimaryBrush");
 
         var layout = new StackPanel { MinWidth = 500 };
         layout.Children.Add(new Border
@@ -542,6 +545,21 @@ public partial class MainWindow : Window
     private void UserManual_Click(object sender, RoutedEventArgs e)
     {
         new UserManualWindow { Owner = this }.ShowDialog();
+    }
+
+    private void Theme_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { Tag: string theme })
+        {
+            ThemeManager.Select(theme);
+            UpdateThemeMenu();
+        }
+    }
+
+    private void UpdateThemeMenu()
+    {
+        LightThemeMenuItem.IsChecked = ThemeManager.Current == "Light";
+        DarkThemeMenuItem.IsChecked = ThemeManager.Current == "Dark";
     }
 
     private void ReportIssue_Click(object sender, RoutedEventArgs e)
@@ -3854,6 +3872,7 @@ public partial class MainWindow : Window
             try
             {
                 _selectedPanelIds.Clear();
+                WorkspaceCanvas.Background = new SolidColorBrush(Color.FromRgb(244, 245, 247));
                 for (var inverterIndex = 0; inverterIndex < _project.Inverters.Count; inverterIndex++)
                 {
                     _project.ActiveInverterIndex = inverterIndex;
@@ -3902,6 +3921,7 @@ public partial class MainWindow : Window
             }
             finally
             {
+                WorkspaceCanvas.SetResourceReference(Panel.BackgroundProperty, "WorkspaceBrush");
                 _project.ActiveInverterIndex = previousInverterIndex;
                 _selectedPanelIds.Clear();
                 foreach (var panelId in previousSelection)

@@ -4,7 +4,8 @@
         Title="Dati Impianto - FV Cad"
         Width="520" SizeToContent="Height" MinWidth="460"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
-        FontFamily="Arial" Background="#F1F5F9">
+        FontFamily="Arial" Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
     <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,13 +18,13 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Dati Impianto" FontSize="21" FontWeight="Bold"
-                   Foreground="#1E293B" Margin="0,0,0,6"/>
+                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
         <TextBlock Grid.Row="1" Text="Configurazione dell'impianto fotovoltaico."
-                   Foreground="#64748B" Margin="0,0,0,16"/>
+                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
 
         <StackPanel Grid.Row="2" Margin="0,0,0,10">
             <TextBlock FontWeight="Bold" Margin="0,0,0,4">
-                N° Inverter <Run Foreground="Firebrick" Text="*"/>
+                N° Inverter <Run Foreground="{DynamicResource RequiredBrush}" Text="*"/>
             </TextBlock>
             <TextBox x:Name="NumeroInverterBox" VerticalContentAlignment="Center"
                      MaxLength="3"/>
@@ -31,7 +32,7 @@
 
         <StackPanel Grid.Row="3" Margin="0,0,0,10">
             <TextBlock FontWeight="Bold" Margin="0,0,0,4">
-                Tipologia Impianto <Run Foreground="Firebrick" Text="*"/>
+                Tipologia Impianto <Run Foreground="{DynamicResource RequiredBrush}" Text="*"/>
             </TextBlock>
             <ComboBox x:Name="TipologiaImpiantoCombo" VerticalContentAlignment="Center">
                 <ComboBoxItem Content="Nuovo" IsSelected="True"/>
@@ -51,7 +52,7 @@
         </StackPanel>
 
         <DockPanel Grid.Row="6" LastChildFill="False">
-            <TextBlock Text="* Campo obbligatorio" Foreground="#64748B"
+            <TextBlock Text="* Campo obbligatorio" Foreground="{DynamicResource TextSecondaryBrush}"
                        VerticalAlignment="Center"/>
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button Content="Annulla" IsCancel="True" MinWidth="90" Padding="12,7"

@@ -174,13 +174,13 @@ public partial class BatteryDetailsWindow : Window
 
             var card = new Border
             {
-                Background = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                BorderBrush = new SolidColorBrush(Color.FromRgb(216, 224, 234)),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(8),
                 Child = rowGrid
             };
+            card.SetResourceReference(Border.BackgroundProperty, "CardInsetBrush");
+            card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
             BmsPanel.Children.Add(card);
         }
     }
@@ -295,15 +295,16 @@ public partial class BatteryDetailsWindow : Window
             BuildBatteryRows(bmsRow, bms.Batteries);
         };
 
-        return new Border
+        var card = new Border
         {
-            Background = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromRgb(216, 224, 234)),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(5),
             Padding = new Thickness(12),
             Child = mainGrid
         };
+        card.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+        card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        return card;
     }
 
     private void BuildBatteryRows(BmsRow bmsRow, List<BatteryModuleData> batteries)
@@ -341,13 +342,13 @@ public partial class BatteryDetailsWindow : Window
 
             var card = new Border
             {
-                Background = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                BorderBrush = new SolidColorBrush(Color.FromRgb(216, 224, 234)),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(8),
                 Child = rowGrid
             };
+            card.SetResourceReference(Border.BackgroundProperty, "CardInsetBrush");
+            card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
             bmsRow.BatteriesPanel.Children.Add(card);
         }
     }

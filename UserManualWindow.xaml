@@ -4,31 +4,32 @@
         Title="Manuale Utente - FV Cad"
         Width="1050" Height="820" MinWidth="760" MinHeight="600"
         WindowStartupLocation="CenterOwner" FontFamily="Arial"
-        Background="#F1F5F9">
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
     <Window.Resources>
         <Style x:Key="SectionTitle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="19"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="Margin" Value="2,14,0,8"/>
         </Style>
         <Style x:Key="BodyText" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Foreground" Value="{DynamicResource BodyTextBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="LineHeight" Value="20"/>
         </Style>
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#D8E0EA"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="Padding" Value="16"/>
             <Setter Property="Margin" Value="0,0,0,5"/>
         </Style>
         <Style x:Key="HighlightControl" TargetType="Border">
-            <Setter Property="Background" Value="#FEF3C7"/>
-            <Setter Property="BorderBrush" Value="#D97706"/>
+            <Setter Property="Background" Value="{DynamicResource HighlightBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource HighlightBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1.5"/>
             <Setter Property="CornerRadius" Value="4"/>
             <Setter Property="Padding" Value="9,5"/>
@@ -45,16 +46,16 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 1.5.8 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 1.5.9 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="24" MaxWidth="900">
-                <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1"
+                <Border Background="{DynamicResource InfoBackgroundBrush}" BorderBrush="{DynamicResource InfoBorderBrush}" BorderThickness="1"
                         CornerRadius="6" Padding="16" Margin="0,0,0,16">
-                    <TextBlock TextWrapping="Wrap" Foreground="#1E293B" FontSize="14">
+                    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14">
                         <Run FontWeight="Bold" Text="In breve: "/>
                         <Run Text="crea i pannelli, scegli un MPPT, collega in sequenza i pannelli della stringa e salva il progetto. I controlli sono nella barra a sinistra; il layout si modifica nell’area di lavoro a destra."/>
                     </TextBlock>
@@ -70,8 +71,10 @@
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="In Info → Informazioni su FV Cad trovi la versione e il collegamento al sito TecNow."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="In Visualizzazione → Tema scegli Chiaro o Scuro. Al primo avvio viene usato il tema chiaro; la scelta viene ricordata agli avvii successivi."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="DATI INVERTER mostra Nome (precompilato come Inverter 1, Inverter 2 e così via), Marca, Modello, Potenza Nominale, Serial Number e Accumulo presente. Dopo aver modificato i dati premi Applica dati inverter. Se Accumulo presente è selezionato, premi Dettagli accumulo per configurare l'accumulo: inserisci il numero di BMS (0 se non presenti) e premi Applica. Se il numero è maggiore di 0, per ogni BMS specifica Marca, Modello, S/N e il numero di moduli batteria. Se è 0, si abilita il numero di moduli batteria senza BMS: inseriscilo e premi Applica. Per ogni modulo batteria inserisci Marca, Modello, Potenza (KW) e S/N."/>
-                        <Border Background="#F8FAFC" BorderBrush="#D8E0EA" BorderThickness="1"
+                        <Border Background="{DynamicResource CardInsetBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                 CornerRadius="5" Padding="12" Margin="0,12,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -79,43 +82,43 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
-                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                    <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                             CornerRadius="4" Padding="8" Margin="0,0,0,8">
-                                        <TextBlock Text="DATI INVERTER · specifiche e accumulo" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="DATI INVERTER · specifiche e accumulo" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </Border>
-                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                    <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                             CornerRadius="4" Padding="8" Margin="0,0,0,8">
-                                        <TextBlock Text="MPPT · selezione e net" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="MPPT · selezione e net" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </Border>
-                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                    <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                             CornerRadius="4" Padding="8" Margin="0,0,0,8">
-                                        <TextBlock Text="PANNELLI · crea pannelli" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="PANNELLI · crea pannelli" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </Border>
-                                    <Border Background="White" BorderBrush="#C3D0E0" BorderThickness="1"
+                                    <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                             CornerRadius="4" Padding="8">
-                                        <TextBlock Text="DATI PANNELLO · modifica" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="DATI PANNELLO · modifica" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </Border>
                                 </StackPanel>
-                                <Border Grid.Column="1" Background="White" BorderBrush="#C3D0E0"
+                                <Border Grid.Column="1" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
                                         BorderThickness="1" CornerRadius="4" Padding="12" Margin="12,0,0,0">
                                     <StackPanel>
-                                        <TextBlock Text="AREA DI LAVORO" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,10"/>
+                                        <TextBlock Text="AREA DI LAVORO" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                                         <UniformGrid Columns="4">
-                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                            <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Margin="3" Padding="8">
                                                 <TextBlock Text="Pannello 1" TextAlignment="Center"/>
                                             </Border>
-                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                            <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Margin="3" Padding="8">
                                                 <TextBlock Text="Pannello 2" TextAlignment="Center"/>
                                             </Border>
-                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                            <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Margin="3" Padding="8">
                                                 <TextBlock Text="Pannello 3" TextAlignment="Center"/>
                                             </Border>
-                                            <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" Margin="3" Padding="8">
+                                            <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Margin="3" Padding="8">
                                                 <TextBlock Text="Pannello 4" TextAlignment="Center"/>
                                             </Border>
                                         </UniformGrid>
                                         <TextBlock Text="Schema illustrativo: i pannelli reali sono trascinabili e collegabili."
-                                                   FontSize="11" Foreground="#64748B" Margin="0,7,0,0"/>
+                                                   FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,7,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -136,7 +139,7 @@
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
                                    Text="Per creare più pannelli insieme, inserisci righe e colonne e premi Aggiungi griglia. Per crearne uno solo, premi Aggiungi un pannello. I nuovi pannelli e le nuove griglie vengono aggiunti sotto quelli già presenti. L’area di disegno si adatta automaticamente alle dimensioni e alla posizione dei pannelli, anche dopo averli spostati. Puoi trascinare i pannelli nell’area di lavoro; il numero mostrato in basso indica quanti pannelli sono presenti."/>
                         <TextBlock Text="Esempio: con 4 colonne e 2 righe, Aggiungi griglia crea 8 pannelli."
-                                   FontWeight="Bold" Foreground="#2563EB" Margin="0,9,0,0"/>
+                                   FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,9,0,0"/>
                     </StackPanel>
                 </Border>
 
@@ -163,32 +166,32 @@
                                    Text="Nel riquadro MPPT della scheda inverter attiva seleziona un MPPT dal menu. “-” significa che non è selezionato alcun MPPT; in questo stato i comandi net e registrazione S/N non sono disponibili. Imposta Numero MPPT e premi Applica per cambiare quanti MPPT sono configurati per quell’inverter."/>
                         <WrapPanel Margin="0,10,0,6">
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="MPPT 1"/></Border>
-                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <TextBlock Text=" → " FontSize="18" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Disegna net MPPT selezionato"/></Border>
-                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <TextBlock Text=" → " FontSize="18" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="clic sui pannelli in sequenza"/></Border>
                         </WrapPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
                                    Text="La lista parte da MPPT 1, selezionato inizialmente per ogni inverter. Selezionando un pannello non assegnato, resta selezionato l’MPPT corrente; selezionando un pannello assegnato viene mostrato il suo MPPT. Scegli l’MPPT e premi Disegna net MPPT selezionato. Poi clicca i pannelli nell’ordine del collegamento: devono essere almeno due e vengono assegnati all’MPPT selezionato. Il pulsante cambia in Termina net; clicca il pannello finale due volte oppure premi Termina net. Se termini con meno di due pannelli, la modalità si chiude ma la net non viene salvata."/>
-                        <Border Background="#F8FAFC" BorderBrush="#D8E0EA" BorderThickness="1"
+                        <Border Background="{DynamicResource CardInsetBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                 CornerRadius="5" Padding="12" Margin="0,10,0,0">
                             <StackPanel>
-                                <TextBlock Text="ESEMPIO DI SEQUENZA" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,7"/>
+                                <TextBlock Text="ESEMPIO DI SEQUENZA" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,7"/>
                                 <WrapPanel HorizontalAlignment="Center">
-                                    <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
+                                    <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
                                         <TextBlock Text="START · 1" FontWeight="Bold"/>
                                     </Border>
-                                    <TextBlock Text="→" FontSize="20" Foreground="#2563EB" VerticalAlignment="Center"/>
-                                    <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
+                                    <TextBlock Text="→" FontSize="20" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                                    <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
                                         <TextBlock Text="2"/>
                                     </Border>
-                                    <TextBlock Text="→" FontSize="20" Foreground="#2563EB" VerticalAlignment="Center"/>
-                                    <Border Background="#F1F5F9" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
+                                    <TextBlock Text="→" FontSize="20" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                                    <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10,7" Margin="3">
                                         <TextBlock Text="STOP · 3" FontWeight="Bold"/>
                                     </Border>
                                 </WrapPanel>
                                 <TextBlock Text="Schema illustrativo: l’ordine dei clic determina la numerazione dei pannelli nella net."
-                                           FontSize="11" Foreground="#64748B" TextAlignment="Center" Margin="0,7,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextAlignment="Center" Margin="0,7,0,0"/>
                             </StackPanel>
                         </Border>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,10,0,0">
@@ -209,9 +212,9 @@
                                    Text="La registrazione S/N è disponibile solo per un MPPT con net salvata. Seleziona quell’MPPT e premi Registra S/N. Seleziona il pannello iniziale, inserisci o scansiona il seriale nel campo Serial Number e premi Invio: il cursore passa al pannello successivo della net. La registrazione termina dopo l’ultimo pannello e compare un avviso di completamento."/>
                         <WrapPanel Margin="0,10,0,0">
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Registra S/N"/></Border>
-                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <TextBlock Text=" → " FontSize="18" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="seleziona pannello"/></Border>
-                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <TextBlock Text=" → " FontSize="18" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="inserisci S/N + Invio"/></Border>
                         </WrapPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,9,0,0"
@@ -243,7 +246,7 @@
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="File"/></Border>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Nuovo Progetto"/></Border>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Apri Progetto"/></Border>
-                            <TextBlock Text=" → " FontSize="18" Foreground="#2563EB" VerticalAlignment="Center"/>
+                            <TextBlock Text=" → " FontSize="18" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Salva Progetto"/></Border>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Dati"/></Border>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Progetto"/></Border>
@@ -271,9 +274,9 @@
                 </Border>
 
                 <TextBlock Text="Promemoria rapido" Style="{StaticResource SectionTitle}"/>
-                <Border Background="#FFFBEB" BorderBrush="#FCD34D" BorderThickness="1"
+                <Border Background="{DynamicResource WarningBackgroundBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
                         CornerRadius="6" Padding="16" Margin="0,0,0,18">
-                    <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#78350F">
+                    <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource WarningTextBrush}">
                         <Run FontWeight="Bold" Text="Sequenza consigliata: "/>
                         <Run Text="1) crea i pannelli; 2) seleziona un MPPT; 3) disegna e termina la net; 4) registra i S/N; 5) salva il progetto; 6) esporta layout o dettagli."/>
                     </TextBlock>
@@ -281,12 +284,12 @@
             </StackPanel>
         </ScrollViewer>
 
-        <Border Grid.Row="2" Background="White" BorderBrush="#D8E0EA"
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,1,0,0" Padding="16,10">
             <DockPanel LastChildFill="False">
                 <Button DockPanel.Dock="Right" Content="Chiudi" IsCancel="True" Padding="10,4"
                         FontSize="11" MinWidth="0"/>
-                <TextBlock Text="FV Cad · Manuale Utente" Foreground="#64748B" VerticalAlignment="Center"/>
+                <TextBlock Text="FV Cad · Manuale Utente" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
             </DockPanel>
         </Border>
     </Grid>

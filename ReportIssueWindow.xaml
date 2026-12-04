@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Segnala Bug / Miglioria - FV Cad"
         Width="520" Height="430" MinWidth="460" MinHeight="390"
-        WindowStartupLocation="CenterOwner" FontFamily="Arial" Background="#F1F5F9">
+        WindowStartupLocation="CenterOwner" FontFamily="Arial" Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
     <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -14,8 +15,8 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Segnala Bug / Miglioria" FontSize="21" FontWeight="Bold"
-                   Foreground="#1E293B" Margin="0,0,0,6"/>
-        <TextBlock Grid.Row="1" TextWrapping="Wrap" Foreground="#64748B" Margin="0,0,0,16"
+                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="1" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"
                    Text="Si aprirà il programma di posta predefinito con l'email pronta. Conferma l'invio nel programma di posta."/>
 
         <StackPanel Grid.Row="2" Margin="0,0,0,10">
