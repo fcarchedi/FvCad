@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Loaded="MainWindow_Loaded"
         Closing="MainWindow_Closing"
-        Title="FV Cad - Layout pannelli" Height="850" Width="1450" WindowState="Maximized"
+        Title="FV Cad - Layout Pannelli" Height="850" Width="1450" WindowState="Maximized"
         MinHeight="650" MinWidth="1000" FontFamily="Arial"
         Background="#F1F5F9">
     <Grid>
@@ -71,6 +71,7 @@
                     </MenuItem>
                     <MenuItem Header="_Info">
                         <MenuItem Header="Manuale Utente" Click="UserManual_Click"/>
+                        <MenuItem Header="Segnala Bug / Miglioria" Click="ReportIssue_Click"/>
                         <MenuItem Header="Informazioni su FV Cad" Click="About_Click"/>
                     </MenuItem>
                 </Menu>

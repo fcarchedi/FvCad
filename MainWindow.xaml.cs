@@ -108,7 +108,7 @@ public partial class MainWindow : Window
 
     private void UpdateWindowTitle()
     {
-        Title = $"FV Cad - Layout pannelli     ver. {AppVersion.Current.ToString(3)}";
+        Title = $"FV Cad - Layout Pannelli     Ver. {AppVersion.Current.ToString(3)}";
         if (_projectPath is not null)
         {
             Title += $" - {System.IO.Path.GetFileName(_projectPath)}";
@@ -547,7 +547,7 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.5.4\n" +
+            $"FV Cad - Versione {AppVersion.Current.ToString(3)}\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
             "Data di rilascio: 04/12/2026\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
@@ -559,6 +559,11 @@ public partial class MainWindow : Window
     private void UserManual_Click(object sender, RoutedEventArgs e)
     {
         new UserManualWindow { Owner = this }.ShowDialog();
+    }
+
+    private void ReportIssue_Click(object sender, RoutedEventArgs e)
+    {
+        new ReportIssueWindow { Owner = this }.ShowDialog();
     }
 
     private void MpptCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)

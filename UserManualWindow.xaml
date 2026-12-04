@@ -45,7 +45,7 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 1.5.4 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 1.5.5 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
@@ -65,6 +65,8 @@
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
                                    Text="In alto trovi i menu File, Dati, Progetto, Visualizzazione e Info. Nel menu Visualizzazione trovi Indietro/Annulla, che annulla le modifiche recenti. Sopra l’area di lavoro ci sono le schede, una per ogni inverter: ciascuna conserva il proprio layout, i propri MPPT e le proprie net. Nella barra laterale trovi prima DATI INVERTER, poi MPPT, PANNELLI e DATI PANNELLO."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Per segnalare un problema o proporre una miglioria, scegli Info → Segnala Bug / Miglioria e inserisci nome e segnalazione. Si apre il programma di posta predefinito con l’email pronta: controllala e premi Invia. È necessario avere un programma di posta configurato."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="DATI INVERTER mostra Nome (precompilato come Inverter 1, Inverter 2 e così via), Marca, Modello, Potenza Nominale, Serial Number e Accumulo presente. Dopo aver modificato i dati premi Applica dati inverter. Se Accumulo presente è selezionato, premi Dettagli accumulo per configurare l'accumulo: inserisci il numero di BMS (0 se non presenti) e premi Applica. Se il numero è maggiore di 0, per ogni BMS specifica Marca, Modello, S/N e il numero di moduli batteria. Se è 0, si abilita il numero di moduli batteria senza BMS: inseriscilo e premi Applica. Per ogni modulo batteria inserisci Marca, Modello, Potenza (KW) e S/N."/>
                         <Border Background="#F8FAFC" BorderBrush="#D8E0EA" BorderThickness="1"
