@@ -35,6 +35,30 @@
             <Setter Property="Padding" Value="9,5"/>
             <Setter Property="Margin" Value="0,2,7,2"/>
         </Style>
+        <Style x:Key="ChapterLink" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="2,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="LinkBorder" BorderBrush="Transparent" BorderThickness="1">
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                       Padding="{TemplateBinding Padding}" TextDecorations="Underline"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="LinkBorder" Property="Background" Value="{DynamicResource HoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="LinkBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -46,13 +70,30 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 2.0.0 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 2.0.1 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="24" MaxWidth="900">
+                <TextBlock Text="Indice dei capitoli" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Seleziona un capitolo per raggiungerlo." Style="{StaticResource BodyText}" Margin="0,0,0,6"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="1. Orientarsi nell’app" Tag="Chapter1" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="2. Creare il layout" Tag="Chapter2" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="3. Selezionare e modificare i pannelli" Tag="Chapter3" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="4. Assegnare un MPPT e disegnare la net" Tag="Chapter4" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="5. Registrare i Serial Number" Tag="Chapter5" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="6. Etichette e informazioni visibili" Tag="Chapter6" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="7. Gestire i dati e salvare il progetto" Tag="Chapter7" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="8. Importare e gestire gli allegati" Tag="Chapter8" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="9. Esportare PDF e XLSX" Tag="Chapter9" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="10. Aggiornamenti e assistenza" Tag="Chapter10" Click="Chapter_Click"/>
+                        <Button Style="{StaticResource ChapterLink}" Content="11. Promemoria rapido" Tag="Chapter11" Click="Chapter_Click"/>
+                    </StackPanel>
+                </Border>
                 <Border Background="{DynamicResource InfoBackgroundBrush}" BorderBrush="{DynamicResource InfoBorderBrush}" BorderThickness="1"
                         CornerRadius="6" Padding="16" Margin="0,0,0,16">
                     <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14">
@@ -61,7 +102,7 @@
                     </TextBlock>
                 </Border>
 
-                <TextBlock Text="1. Orientarsi nell’app" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter1" Focusable="True" Text="1. Orientarsi nell’app" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
@@ -126,7 +167,7 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="2. Creare il layout" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter2" Focusable="True" Text="2. Creare il layout" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
@@ -140,10 +181,12 @@
                                    Text="Per creare più pannelli insieme, inserisci righe e colonne e premi Aggiungi griglia. Per crearne uno solo, premi Aggiungi un pannello. I nuovi pannelli e le nuove griglie vengono aggiunti sotto quelli già presenti. L’area di disegno si adatta automaticamente alle dimensioni e alla posizione dei pannelli, anche dopo averli spostati. Puoi trascinare i pannelli nell’area di lavoro; il numero mostrato in basso indica quanti pannelli sono presenti."/>
                         <TextBlock Text="Esempio: con 4 colonne e 2 righe, Aggiungi griglia crea 8 pannelli."
                                    FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,9,0,0"/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Larghezza e altezza devono essere maggiori di zero; la potenza può essere zero o maggiore. Righe e colonne devono essere comprese tra 1 e 100; ogni inverter può contenere fino a 2000 pannelli. I valori predefiniti non modificano i pannelli già creati."/>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="3. Selezionare e modificare i pannelli" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter3" Focusable="True" Text="3. Selezionare e modificare i pannelli" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
@@ -156,14 +199,16 @@
                         </WrapPanel>
                         <TextBlock Text="Per spostare più pannelli insieme, dopo averli selezionati trascinane uno direttamente: tutti si muovono mantenendo le posizioni relative. Elimina selezione rimuove il singolo pannello o tutti quelli selezionati. Usa Visualizzazione → Indietro/Annulla per annullare una modifica; il comando si attiva quando la cronologia contiene un’azione da annullare."
                                    TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="La selezione ha il bordo verde. Ctrl + clic aggiunge o rimuove un pannello; tieni premuto Ctrl durante la selezione rettangolare per aggiungerla a quella esistente. Eliminando un pannello lo rimuovi anche dalle net; una net con meno di due pannelli viene eliminata. Indietro/Annulla conserva al massimo 100 passaggi e la cronologia si azzera aprendo o creando un progetto."/>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="4. Assegnare un MPPT e disegnare la net" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter4" Focusable="True" Text="4. Assegnare un MPPT e disegnare la net" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
-                                   Text="Nel riquadro MPPT della scheda inverter attiva seleziona un MPPT dal menu. “-” significa che non è selezionato alcun MPPT; in questo stato i comandi net e registrazione S/N non sono disponibili. Imposta Numero MPPT e premi Applica per cambiare quanti MPPT sono configurati per quell’inverter."/>
+                                   Text="Nel riquadro MPPT della scheda inverter attiva seleziona un MPPT dal menu. Imposta Numero MPPT tra 1 e 128 e premi Applica per cambiare quanti MPPT sono configurati per quell’inverter. Se riduci il numero, il programma chiede conferma prima di eliminare le net e le assegnazioni degli MPPT rimossi."/>
                         <WrapPanel Margin="0,10,0,6">
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="MPPT 1"/></Border>
                             <TextBlock Text=" → " FontSize="18" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
@@ -202,10 +247,12 @@
                             <Run FontWeight="Bold" Text="Eliminare una net salvata: "/>
                             <Run Text="se l’MPPT selezionato possiede già una net, il pulsante diventa Elimina net MPPT selezionato. Eliminando la net, viene azzerata anche l’assegnazione MPPT dei pannelli che ne facevano parte."/>
                         </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Durante il disegno, cliccare un pannello già assegnato a un altro MPPT lo rimuove dalla vecchia net e lo assegna a quella in corso. Se termini con un solo pannello, la net non viene salvata ma l’assegnazione effettuata rimane: Indietro/Annulla può annullarla e ripristina la modalità di disegno precedente. Termina il disegno prima di cambiare inverter o salvare il progetto."/>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="5. Registrare i Serial Number" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter5" Focusable="True" Text="5. Registrare i Serial Number" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
@@ -219,10 +266,12 @@
                         </WrapPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,9,0,0"
                                    Text="Premi Stop Registrazione S/N per interrompere manualmente. Un seriale duplicato mostra il MPPT e il numero del pannello che lo usa: Ripeti registrazione S/N torna al campo per correggere il valore; Usa S/N duplicato conferma l’inserimento."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Il seriale non può essere vuoto durante la registrazione. Il controllo dei duplicati riguarda i pannelli dell’inverter attivo e non distingue maiuscole e minuscole. Prima di scegliere un altro pannello premi Invio per confermare il seriale corrente."/>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="6. Etichette e informazioni visibili" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter6" Focusable="True" Text="6. Etichette e informazioni visibili" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
@@ -236,10 +285,12 @@
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra Etichetta"/></Border>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra S/N"/></Border>
                         </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Sono disponibili anche Mostra n° MPPT e Mostra n° Pannello. Nascondere un’informazione non la cancella dal progetto. Zoom → Ingrandisci, Riduci e Ripristina 100% modifica la vista, non i dati dei pannelli."/>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="7. Salvare e esportare" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter7" Focusable="True" Text="7. Gestire i dati e salvare il progetto" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <WrapPanel Margin="0,0,0,8">
@@ -253,19 +304,17 @@
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Esporta..."/></Border>
                         </WrapPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
-                                   Text="Nuovo Progetto e il primo avvio aprono il modulo dati. Nome Progetto e Data Progetto sono obbligatori; la data è precompilata con quella odierna. Dal modulo puoi anche premere Apri Progetto per caricare direttamente un progetto esistente; se annulli la scelta del file, torni al modulo dati. Usa Dati → Dati Progetto per modificare nome e data. Usa Dati → Dati Cliente per inserire Committente/Cliente, Indirizzo Cantiere, Referente, Contatto Referente e Codice POD. Usa Dati → Dati Impianto per configurare il numero di inverter, la tipologia (Nuovo, Ampliamento o Revamping) e le date di inizio e fine lavori. Aggiungendo inverter si creano nuove schede; se rimuovi inverter che contengono dati o pannelli, l’app chiede conferma. I progetti creati con versioni precedenti, privi dei dati inverter, non vengono aperti. Se annulli, i dati non cambiano. Apri Progetto carica un progetto FV Cad compatibile; Salva Progetto conserva layout e dati nel formato FV Cad. Con Progetto → Importa... → Datasheet in PDF puoi allegare uno o più documenti PDF al progetto: vengono salvati nel file FV Cad e inclusi nelle esportazioni PDF del layout e dei dettagli, prima del riepilogo finale. Da Progetto → Apri Lista Allegati vedi gli allegati caricati e puoi rimuoverli. Nel sottomenu Progetto → Esporta... trovi Layout in PDF, Dettagli in PDF e Dettagli in XLSX. Le esportazioni PDF includono una pagina per ogni inverter con il relativo layout o dettaglio; il layout riporta l’intera area di disegno e il cartiglio tecnico. L’esportazione XLSX crea un foglio distinto per ogni inverter. I dati del progetto e dell’inverter (marca, modello, potenza nominale, serial number e batterie) sono riportati in ciascuna pagina o foglio dei dettagli; se sono presenti moduli di accumulo, vengono elencati con la somma delle potenze. Il riepilogo degli MPPT, con conteggio pannelli e potenza totale, è riportato prima della tabella. Nel PDF del layout, il cartiglio tecnico in basso a destra include anche i dati dell’inverter. Per i PDF scegli il nome e la cartella di destinazione nella finestra Salva con nome: il documento viene generato direttamente senza aprire le impostazioni di stampa. Le tabelle dei dettagli includono etichetta, MPPT, numero pannello, serial number e potenza."/>
+                                   Text="All’avvio inserisci Nome Progetto e Data Progetto, oppure scegli Apri Progetto. La data proposta è quella odierna. Puoi creare o aprire un progetto anche dal menu File: se il progetto attuale contiene modifiche o pannelli, viene richiesta conferma prima di sostituirlo."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Dati → Dati Progetto permette di modificare nome e data e consultare le versioni di creazione e ultimo salvataggio, quando registrate. Dati Cliente contiene Committente/Cliente, Indirizzo Cantiere, Referente, Contatto Referente e Codice POD. Dati Impianto contiene numero inverter, tipologia (Nuovo, Ampliamento o Revamping) e date di inizio e fine lavori."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Aggiungendo inverter si creano schede indipendenti; se rimuovi inverter che contengono dati o pannelli, l’app chiede conferma. Nella scheda dell’inverter compila nome, marca, modello, potenza nominale e S/N, quindi premi Applica dati inverter. Il nome è obbligatorio e la potenza nominale non può essere negativa."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Per l’accumulo seleziona Accumulo presente e apri Dettagli accumulo. Imposta il numero di BMS e premi Applica; per ogni BMS inserisci marca, modello, S/N e numero di moduli. Con zero BMS puoi invece impostare moduli senza BMS. Per ogni modulo inserisci marca, modello, S/N e potenza in kW maggiore di zero. Salva conferma i dettagli; Annulla li scarta. Salva poi il progetto."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="Con Dati → Dati Aggiuntivi puoi aggiungere righe con un Dato e il relativo Valore. Il cestino elimina la riga dopo conferma; Salva applica le modifiche al progetto e Annulla le scarta. Salva il progetto per conservare i dati nel file FV Cad."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="In Dati → Dati Progetto trovi anche la versione con cui il progetto è stato creato e quella dell'ultimo salvataggio. Per i progetti precedenti, se l'informazione non era stata registrata, viene indicata come non disponibile."/>
-                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="All'avvio l'app verifica le nuove release su GitHub. Per l'eseguibile Publish puoi confermare l'aggiornamento: la nuova versione viene copiata sul Desktop e avviata, quindi l'eseguibile precedente viene eliminato. Se l'operazione non riesce, viene mostrato un avviso. Per Debug e Release puoi aprire la pagina della release e scaricarla manualmente."/>
-                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="In fondo ai PDF del layout e dei dettagli, dopo gli eventuali allegati, trovi il riepilogo dei dati progetto, cliente, impianto e aggiuntivi. Se necessario, il riepilogo occupa più pagine."/>
-                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="Il logo TecNow è visualizzato con sfondo trasparente nella barra superiore e in alto a destra nelle pagine generate dei PDF. I PDF sono esportati con colori chiari indipendentemente dal tema selezionato; le pagine degli allegati importati non vengono modificate."/>
-                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="Con Progetto → Importa... → Immagine... puoi allegare immagini JPEG, PNG, BMP, GIF e TIFF. Sono salvate nel progetto e incluse nei PDF esportati prima del riepilogo finale, mantenendo le proporzioni. Per i TIFF multipagina viene aggiunta una pagina per ogni immagine; per i GIF viene usato il primo fotogramma. Puoi rimuoverle da Progetto → Apri Lista Allegati."/>
+                                   Text="File → Salva Progetto salva il progetto in formato .fvcad: al primo salvataggio scegli nome e cartella, mentre i successivi aggiornano lo stesso file. Termina la net in disegno prima di salvare. I progetti precedenti sono apribili se compatibili; quelli privi dei dati inverter richiesti non vengono aperti. Se la versione originale non era registrata, viene indicata come non disponibile."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="Se chiudi l’app con modifiche non salvate, puoi scegliere Sì per salvarle e chiudere, No per uscire comunque senza salvare oppure Annulla per tornare al progetto. Se il salvataggio viene annullato o non riesce, l’app resta aperta."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
@@ -273,7 +322,43 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Promemoria rapido" Style="{StaticResource SectionTitle}"/>
+                <TextBlock x:Name="Chapter8" Focusable="True" Text="8. Importare e gestire gli allegati" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="Progetto → Importa... → Datasheet in PDF permette di selezionare uno o più PDF; Immagine... permette di selezionare immagini JPEG, PNG, BMP, GIF e TIFF. I file vengono incorporati nel progetto: salva il file .fvcad per conservarli."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Un allegato importato con lo stesso nome sostituisce quello precedente. Con Progetto → Apri Lista Allegati puoi selezionare e rimuovere un allegato dopo conferma. Nei PDF esportati gli allegati precedono il riepilogo finale; le pagine PDF importate non vengono modificate. Le immagini mantengono le proporzioni: per i TIFF multipagina viene aggiunta una pagina per ogni immagine, per i GIF si usa il primo fotogramma."/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="Chapter9" Focusable="True" Text="9. Esportare PDF e XLSX" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="In Progetto → Esporta... scegli Layout in PDF, Dettagli in PDF oppure Dettagli in XLSX; scegli nome e cartella nella finestra Salva con nome. I PDF vengono creati direttamente, senza aprire le impostazioni di stampa."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Layout in PDF crea una pagina per inverter con l’intera area di disegno e il cartiglio tecnico in basso a destra. Dettagli in PDF riporta per ogni inverter dati, eventuale accumulo, riepilogo MPPT e tabella pannelli; i dettagli possono occupare più pagine. Seguono gli eventuali allegati e il riepilogo finale dei dati progetto, cliente, impianto e aggiuntivi, che può occupare più pagine."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Dettagli in XLSX crea un foglio per inverter con i dati del progetto e dell’inverter, l’eventuale accumulo, il riepilogo MPPT e la tabella dei pannelli. Le tabelle riportano etichetta, MPPT, numero pannello, serial number e potenza. Il riepilogo MPPT riporta quantità e potenza dei pannelli assegnati."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Il logo TecNow è nella barra superiore e in alto a destra nelle pagine generate dei PDF. I PDF usano colori chiari indipendentemente dal tema selezionato; gli allegati importati mantengono il proprio aspetto."/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="Chapter10" Focusable="True" Text="10. Aggiornamenti e assistenza" Style="{StaticResource SectionTitle}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
+                                   Text="All’avvio l’app controlla le release GitHub e, se trova una versione più recente, chiede conferma. L’eseguibile Publish scarica e verifica l’aggiornamento, lo copia sul Desktop e lo avvia; solo dopo l’avvio tenta di eliminare l’eseguibile precedente. Il Desktop deve essere disponibile e scrivibile e non deve contenere già il file della nuova versione. Debug e Release aprono la pagina GitHub per il download manuale."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Se il controllo non riesce, consulta la barra di stato; se l’aggiornamento richiesto non riesce, viene mostrato un avviso. Prima della chiusura per aggiornamento, le modifiche non salvate possono essere salvate o scartate, oppure puoi annullare l’operazione."/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                                   Text="Info → Segnala Bug / Miglioria apre un modulo con nome e testo obbligatori. Prepara email apre il programma di posta predefinito con destinatario project@tecnow.tech e oggetto SEGNALAZIONE FVCAD: controlla il messaggio e premi Invia nel programma di posta. Info → Informazioni su FV Cad mostra versione e collegamento al sito TecNow."/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="Chapter11" Focusable="True" Text="11. Promemoria rapido" Style="{StaticResource SectionTitle}"/>
                 <Border Background="{DynamicResource WarningBackgroundBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
                         CornerRadius="6" Padding="16" Margin="0,0,0,18">
                     <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource WarningTextBrush}">
