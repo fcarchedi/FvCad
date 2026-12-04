@@ -5,10 +5,11 @@ Editor Progetti Impianti Fotovoltaici
 
 All'avvio FV Cad controlla le release pubblicate su GitHub. Se è disponibile
 una versione più recente, chiede conferma prima di procedere. La versione
-Publish in un unico file scarica il pacchetto, ne verifica il SHA-256 e avvia
-la nuova versione; il precedente eseguibile rimane disponibile. Le versioni
-Debug e Release aprono invece la pagina della release per il download manuale.
-Per l'installazione automatica la cartella dell'eseguibile deve essere scrivibile.
+Publish in un unico file scarica il pacchetto, ne verifica il SHA-256, copia la
+nuova versione sul Desktop e la avvia. Solo dopo l'avvio viene eliminato
+l'eseguibile precedente; se l'eliminazione non riesce, viene mostrato un avviso.
+Il Desktop deve essere scrivibile e non deve contenere già il file della nuova
+versione. Le versioni Debug e Release aprono la release per il download manuale.
 
 La release deve contenere `FvCad-Publish-win-x64.zip`, con il solo file
 `publish/FvCad - X.Y.Z.exe`, e il tag deve essere `vX.Y.Z` o `X.Y.Z`.

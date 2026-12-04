@@ -45,7 +45,7 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 1.5.2 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 1.5.3 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
@@ -252,7 +252,7 @@
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="In Dati → Dati Progetto trovi anche la versione con cui il progetto è stato creato e quella dell'ultimo salvataggio. Per i progetti precedenti, se l'informazione non era stata registrata, viene indicata come non disponibile."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="All'avvio l'app verifica le nuove release su GitHub. Per l'eseguibile Publish puoi confermare il download e l'installazione automatica; l'app si riavvia e conserva l'eseguibile precedente. Per Debug e Release puoi aprire la pagina della release e scaricarla manualmente."/>
+                                   Text="All'avvio l'app verifica le nuove release su GitHub. Per l'eseguibile Publish puoi confermare l'aggiornamento: la nuova versione viene copiata sul Desktop e avviata, quindi l'eseguibile precedente viene eliminato. Se l'operazione non riesce, viene mostrato un avviso. Per Debug e Release puoi aprire la pagina della release e scaricarla manualmente."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
                                    Text="In fondo ai PDF del layout e dei dettagli, dopo gli eventuali allegati, trovi il riepilogo dei dati progetto, cliente, impianto e aggiuntivi. Se necessario, il riepilogo occupa più pagine."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"

@@ -537,7 +537,7 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.5.2\n" +
+            "FV Cad - Versione 1.5.3\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
             "Data di rilascio: 04/12/2026\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
@@ -2247,7 +2247,7 @@ public partial class MainWindow : Window
 
             var automatic = UpdateService.IsSingleFile && update.AssetUri is not null;
             var message = automatic
-                ? $"È disponibile FV Cad {update.Version}. Scaricare e installare l'aggiornamento? L'app verrà riavviata."
+                ? $"È disponibile FV Cad {update.Version}. L'aggiornamento verrà copiato sul Desktop, l'app verrà riavviata e l'eseguibile precedente verrà eliminato. Continuare?"
                 : $"È disponibile FV Cad {update.Version}. Aprire la pagina GitHub per scaricarlo?";
             if (MessageBox.Show(this, message, "Aggiornamento disponibile",
                     MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
@@ -2280,7 +2280,8 @@ public partial class MainWindow : Window
             }
 
             var currentPath = Environment.ProcessPath ?? throw new InvalidOperationException("Eseguibile corrente non disponibile.");
-            var targetPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(currentPath)!, System.IO.Path.GetFileName(installerPath));
+            var desktop = UpdateInstaller.GetDesktopDirectory();
+            var targetPath = System.IO.Path.Combine(desktop, System.IO.Path.GetFileName(installerPath));
             if (File.Exists(targetPath))
             {
                 DeleteDownloadedUpdate(installerPath);

@@ -20,26 +20,50 @@ public partial class App : Application
             return;
         }
 
+        base.OnStartup(e);
+        new MainWindow().Show();
+
         if (e.Args.Length == 2 && e.Args[0] == "--clean-update" &&
             Guid.TryParseExact(e.Args[1], "N", out _))
         {
-            var directory = Path.Combine(Path.GetTempPath(), "FvCad-updates", e.Args[1]);
+            if (EventWaitHandle.TryOpenExisting($@"Local\FvCadStarted-{e.Args[1]}", out var ready))
+            {
+                using (ready)
+                {
+                    ready.Set();
+                }
+            }
+
+            _ = CleanupUpdateAsync(e.Args[1]);
+        }
+    }
+
+    private static async Task CleanupUpdateAsync(string id)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "FvCad-updates", id);
+        for (var attempt = 0; attempt < 20; attempt++)
+        {
             try
             {
                 if (Directory.Exists(directory))
                 {
                     Directory.Delete(directory, recursive: true);
                 }
+
+                return;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show($"Aggiornamento installato, ma non è stato possibile eliminare i file temporanei: {ex.Message}",
-                    "FV Cad", MessageBoxButton.OK, MessageBoxImage.Warning);
+                if (attempt == 19)
+                {
+                    MessageBox.Show($"Aggiornamento installato, ma non è stato possibile eliminare i file temporanei: {ex.Message}",
+                        "FV Cad", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
             }
-        }
 
-        base.OnStartup(e);
-        new MainWindow().Show();
+            await Task.Delay(500);
+        }
     }
 
     private static void InstallUpdate(string[] args)
@@ -47,6 +71,7 @@ public partial class App : Application
         string? oldPath = null;
         string? newPath = null;
         var copied = false;
+        var launched = false;
         try
         {
             if (args.Length != 3 || !int.TryParse(args[1], out var processId) ||
@@ -83,19 +108,34 @@ public partial class App : Application
                 throw new InvalidOperationException("L'applicazione non si è chiusa in tempo.");
             }
 
-            newPath = Path.Combine(Path.GetDirectoryName(oldPath)!, Path.GetFileName(source));
-            File.Copy(source, newPath, overwrite: false);
+            newPath = UpdateInstaller.CopyExecutable(source, UpdateInstaller.GetDesktopDirectory());
             copied = true;
+            using var started = new EventWaitHandle(false, EventResetMode.ManualReset, $@"Local\FvCadStarted-{id}");
             var start = new ProcessStartInfo(newPath) { UseShellExecute = false };
             start.ArgumentList.Add("--clean-update");
             start.ArgumentList.Add(id);
-            Process.Start(start);
+            using var newProcess = Process.Start(start) ?? throw new InvalidOperationException("Impossibile avviare la nuova versione.");
+            launched = true;
+            if (!started.WaitOne(TimeSpan.FromSeconds(30)))
+            {
+                throw new InvalidOperationException("La nuova versione non ha confermato l'avvio.");
+            }
+
+            try
+            {
+                File.Delete(oldPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show($"La nuova versione è stata avviata, ma non è stato possibile eliminare \"{oldPath}\": {ex.Message}",
+                    "FV Cad", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or
                                    InvalidOperationException or ArgumentException or Win32Exception or
                                    NotSupportedException or WaitHandleCannotBeOpenedException)
         {
-            if (copied && newPath is not null)
+            if (copied && !launched && newPath is not null)
             {
                 try
                 {
