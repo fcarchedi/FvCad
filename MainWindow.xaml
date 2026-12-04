@@ -79,6 +79,8 @@
                     <TextBlock Text="FV Cad" FontSize="16" FontWeight="Bold" Foreground="#1E293B" TextAlignment="Right"/>
                     <TextBlock Text="Progettazione layout fotovoltaici" FontSize="10" Foreground="#64748B" TextAlignment="Right"/>
                 </StackPanel>
+                <Image Source="{StaticResource TecNowLogo}" Width="176" Height="32"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform"/>
             </DockPanel>
         </Border>
 

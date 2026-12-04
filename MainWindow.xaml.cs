@@ -39,6 +39,8 @@ public partial class MainWindow : Window
     private const double WpfDipsPerInch = 96;
     private const double A4WidthPoints = 595.275590551;
     private const double A4HeightPoints = 841.88976378;
+    private const double PdfHeaderHeight = 64;
+    private const double PdfLogoWidth = 176;
 
     private ProjectData _project = new()
     {
@@ -3557,6 +3559,13 @@ public partial class MainWindow : Window
         return stream.ToArray();
     }
 
+    private static void DrawPdfLogo(DrawingContext drawingContext, double pageWidth)
+    {
+        var logo = (BitmapSource)Application.Current.FindResource("TecNowLogo");
+        var logoHeight = PdfLogoWidth * logo.PixelHeight / logo.PixelWidth;
+        drawingContext.DrawImage(logo, new Rect(pageWidth - 32 - PdfLogoWidth, 12, PdfLogoWidth, logoHeight));
+    }
+
     private static void AddJpegPage(
         PdfDocument document,
         byte[] jpeg,
@@ -3619,6 +3628,7 @@ public partial class MainWindow : Window
                     new VisualBrush(pageVisual) { Stretch = Stretch.Fill },
                     null,
                     pageBounds);
+                DrawPdfLogo(drawingContext, pageWidth);
             }
 
             AddJpegPage(
@@ -3640,7 +3650,7 @@ public partial class MainWindow : Window
             FontSize = 10,
             PageWidth = pageWidth,
             PageHeight = pageHeight,
-            PagePadding = new Thickness(32),
+            PagePadding = new Thickness(32, PdfHeaderHeight, 32, 32),
             ColumnWidth = pageWidth - 64
         };
         document.Blocks.Add(new Paragraph(new Run("Riepilogo dati"))
@@ -3712,7 +3722,7 @@ public partial class MainWindow : Window
                 FontSize = 10,
                 PageWidth = pageWidth,
                 PageHeight = pageHeight,
-                PagePadding = new Thickness(32),
+                PagePadding = new Thickness(32, PdfHeaderHeight, 32, 32),
                 ColumnWidth = pageWidth - 64
             };
             var availableWidth = pageWidth - document.PagePadding.Left - document.PagePadding.Right;
@@ -3917,7 +3927,7 @@ public partial class MainWindow : Window
                         var cartoucheHeight = 174;
                         var cartoucheLeft = pageWidth - cartoucheWidth - 8;
                         var cartoucheTop = pageHeight - cartoucheHeight - 8;
-                        var layoutRect = new Rect(0, 0, pageWidth, Math.Max(1, cartoucheTop - 8));
+                        var layoutRect = new Rect(0, PdfHeaderHeight, pageWidth, Math.Max(1, cartoucheTop - PdfHeaderHeight - 8));
                         drawingContext.DrawRectangle(
                             new VisualBrush(WorkspaceCanvas)
                             {
@@ -3929,6 +3939,7 @@ public partial class MainWindow : Window
                             },
                             null,
                             layoutRect);
+                        DrawPdfLogo(drawingContext, pageWidth);
                         DrawProjectCartouche(
                             drawingContext,
                             cartoucheLeft,
