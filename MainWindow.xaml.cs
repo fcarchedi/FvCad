@@ -537,7 +537,7 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.5.1\n" +
+            "FV Cad - Versione 1.5.2\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
             "Data di rilascio: 04/12/2026\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
@@ -2238,7 +2238,8 @@ public partial class MainWindow : Window
         var userRequestedUpdate = false;
         try
         {
-            var update = await UpdateService.CheckAsync();
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+            var update = await UpdateService.CheckAsync(timeout.Token);
             if (update is null || !IsVisible)
             {
                 return;
@@ -2321,8 +2322,14 @@ public partial class MainWindow : Window
         Directory.Delete(System.IO.Path.GetDirectoryName(installerPath)!, recursive: true);
     }
 
-    private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
+        await CheckForUpdatesAsync();
+        if (!IsVisible)
+        {
+            return;
+        }
+
         while (true)
         {
             var dialog = new ProjectDetailsWindow { Owner = this };
@@ -2337,7 +2344,6 @@ public partial class MainWindow : Window
             {
                 if (OpenProjectInteractive(confirmReplace: false))
                 {
-                    _ = CheckForUpdatesAsync();
                     return;
                 }
 
@@ -2347,7 +2353,6 @@ public partial class MainWindow : Window
             if (TryBuildProjectDetails(dialog, out var projectDetails))
             {
                 InitializeNewProject(projectDetails);
-                _ = CheckForUpdatesAsync();
                 return;
             }
         }

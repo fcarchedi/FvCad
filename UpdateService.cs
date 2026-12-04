@@ -31,17 +31,18 @@ internal static class UpdateService
         false;
 #endif
 
-    public static async Task<AvailableUpdate?> CheckAsync()
+    public static async Task<AvailableUpdate?> CheckAsync(CancellationToken cancellationToken)
     {
-        using var response = await Client.GetAsync("https://api.github.com/repos/fcarchedi/FvCad/releases/latest");
+        using var response = await Client.GetAsync(
+            "https://api.github.com/repos/fcarchedi/FvCad/releases/latest", cancellationToken);
         if (response.StatusCode == HttpStatusCode.NotFound)
         {
             return null;
         }
 
         response.EnsureSuccessStatusCode();
-        await using var stream = await response.Content.ReadAsStreamAsync();
-        using var json = await JsonDocument.ParseAsync(stream);
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+        using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
         return ParseRelease(json.RootElement, AppVersion.Current);
     }
 
