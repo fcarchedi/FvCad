@@ -93,6 +93,7 @@ public partial class MainWindow : Window
     {
         _updatingInverterEditor = true;
         InitializeComponent();
+        UpdateWindowTitle();
         _updatingInverterEditor = false;
         RebuildInverterTabs();
         UpdateInverterEditor();
@@ -104,6 +105,15 @@ public partial class MainWindow : Window
     }
 
     private static Brush GetMpptColor(int mppt) => MpptColors[(mppt - 1) % MpptColors.Length];
+
+    private void UpdateWindowTitle()
+    {
+        Title = $"FV Cad - Layout pannelli     ver. {AppVersion.Current.ToString(3)}";
+        if (_projectPath is not null)
+        {
+            Title += $" - {System.IO.Path.GetFileName(_projectPath)}";
+        }
+    }
 
     private string GetProjectFileBaseName()
     {
@@ -537,9 +547,9 @@ public partial class MainWindow : Window
     {
         MessageBox.Show(
             this,
-            "FV Cad - Versione 1.5.3\n" +
+            "FV Cad - Versione 1.5.4\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
-            "Data di rilascio: 04/12/2026\n" +
+            "Versione in sviluppo\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
             "Informazioni su FV Cad",
             MessageBoxButton.OK,
@@ -1421,6 +1431,13 @@ public partial class MainWindow : Window
     private UIElement BuildPanelContent(PanelData panel)
     {
         var contentGrid = new Grid();
+        if (panel.Mppt is int assignedMppt)
+        {
+            var tint = GetMpptColor(assignedMppt).Clone();
+            tint.Opacity = 0.3;
+            contentGrid.Background = tint;
+        }
+
         contentGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         contentGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
@@ -2194,7 +2211,7 @@ public partial class MainWindow : Window
             }
             _projectPath = targetPath;
             _savedProjectState = SerializeCurrentProjectState();
-            Title = $"FV Cad - Layout pannelli - {System.IO.Path.GetFileName(_projectPath)}";
+            UpdateWindowTitle();
             UpdateStatus($"Progetto salvato: {System.IO.Path.GetFileName(_projectPath)}.");
             return true;
         }
@@ -2660,7 +2677,7 @@ public partial class MainWindow : Window
         _project = projectDetails;
         _project.ActiveInverterIndex = 0;
         _projectPath = null;
-        Title = "FV Cad - Layout pannelli";
+        UpdateWindowTitle();
         _undoHistory.Clear();
         UpdateUndoButton();
         _selectedPanelIds.Clear();
@@ -2732,7 +2749,7 @@ public partial class MainWindow : Window
             _project = loaded;
             _project.ActiveInverterIndex = 0;
             _projectPath = dialog.FileName;
-            Title = $"FV Cad - Layout pannelli - {System.IO.Path.GetFileName(_projectPath)}";
+            UpdateWindowTitle();
             _undoHistory.Clear();
             UpdateUndoButton();
             _selectedPanelIds.Clear();

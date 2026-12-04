@@ -45,7 +45,7 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 1.5.3 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 1.5.4 · Versione in sviluppo · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
@@ -221,7 +221,7 @@
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
                                    Text="Le etichette sono generate dai dati della net: M, MPPT a 3 cifre e numero pannello a 3 cifre. Per esempio, MPPT 3 e pannello 12 producono M003012. Finché il pannello non ha un numero nella net, l’etichetta mostra “-”."/>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}" Margin="0,8,0,0"
-                                   Text="Nel menu Visualizzazione puoi mostrare o nascondere dimensioni, potenza, etichetta, S/N, numero MPPT e numero pannello. Le dimensioni sono nascoste all’avvio e si attivano da Mostra Dimensioni. I pannelli hanno riempimento grigio scuro e scritte bianche: ETICHETTA è in testa e mostra “-” se non è ancora definita; larghezza e altezza, quando visibili, sono nelle ultime due righe. START e STOP sono mostrati in alto nel pannello. Usa Zoom per ingrandire, ridurre o tornare al 100%."/>
+                                   Text="Nel menu Visualizzazione puoi mostrare o nascondere dimensioni, potenza, etichetta, S/N, numero MPPT e numero pannello. Le dimensioni sono nascoste all’avvio e si attivano da Mostra Dimensioni. I pannelli hanno riempimento grigio scuro e scritte bianche; quelli assegnati a un MPPT sono colorati in trasparenza con lo stesso colore delle frecce della net. ETICHETTA è in testa e mostra “-” se non è ancora definita; larghezza e altezza, quando visibili, sono nelle ultime due righe. START e STOP sono mostrati in alto nel pannello. Usa Zoom per ingrandire, ridurre o tornare al 100%."/>
                         <WrapPanel Margin="0,10,0,0">
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Visualizzazione"/></Border>
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="Mostra Dimensioni"/></Border>
