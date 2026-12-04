@@ -70,17 +70,17 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 2.0.1 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 2.0.2 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer x:Name="ManualScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" CanContentScroll="False">
             <StackPanel Margin="24" MaxWidth="900">
                 <TextBlock Text="Indice dei capitoli" Style="{StaticResource SectionTitle}"/>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="Seleziona un capitolo per raggiungerlo." Style="{StaticResource BodyText}" Margin="0,0,0,6"/>
+                        <TextBlock Text="Seleziona un capitolo per portare il suo titolo in cima alla vista." Style="{StaticResource BodyText}" Margin="0,0,0,6"/>
                         <Button Style="{StaticResource ChapterLink}" Content="1. Orientarsi nell’app" Tag="Chapter1" Click="Chapter_Click"/>
                         <Button Style="{StaticResource ChapterLink}" Content="2. Creare il layout" Tag="Chapter2" Click="Chapter_Click"/>
                         <Button Style="{StaticResource ChapterLink}" Content="3. Selezionare e modificare i pannelli" Tag="Chapter3" Click="Chapter_Click"/>
@@ -358,14 +358,16 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock x:Name="Chapter11" Focusable="True" Text="11. Promemoria rapido" Style="{StaticResource SectionTitle}"/>
-                <Border Background="{DynamicResource WarningBackgroundBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
-                        CornerRadius="6" Padding="16" Margin="0,0,0,18">
-                    <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource WarningTextBrush}">
-                        <Run FontWeight="Bold" Text="Sequenza consigliata: "/>
-                        <Run Text="1) crea i pannelli; 2) seleziona un MPPT; 3) disegna e termina la net; 4) registra i S/N; 5) salva il progetto; 6) esporta layout o dettagli."/>
-                    </TextBlock>
-                </Border>
+                <StackPanel MinHeight="{Binding ViewportHeight, ElementName=ManualScrollViewer}">
+                    <TextBlock x:Name="Chapter11" Focusable="True" Text="11. Promemoria rapido" Style="{StaticResource SectionTitle}"/>
+                    <Border Background="{DynamicResource WarningBackgroundBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
+                            CornerRadius="6" Padding="16" Margin="0,0,0,18">
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource WarningTextBrush}">
+                            <Run FontWeight="Bold" Text="Sequenza consigliata: "/>
+                            <Run Text="1) crea i pannelli; 2) seleziona un MPPT; 3) disegna e termina la net; 4) registra i S/N; 5) salva il progetto; 6) esporta layout o dettagli."/>
+                        </TextBlock>
+                    </Border>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
 

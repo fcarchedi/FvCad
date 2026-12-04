@@ -17,7 +17,8 @@ public partial class UserManualWindow : Window
             throw new InvalidOperationException("Capitolo del manuale non trovato.");
         }
 
-        chapter.BringIntoView();
         chapter.Focus();
+        var position = chapter.TranslatePoint(new Point(0, 0), ManualScrollViewer);
+        ManualScrollViewer.ScrollToVerticalOffset(ManualScrollViewer.VerticalOffset + position.Y);
     }
 }
