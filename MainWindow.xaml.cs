@@ -68,7 +68,6 @@ public partial class MainWindow : Window
     private string? _projectPath;
     private string _savedProjectState = "";
     private bool _updatingMpptCombo;
-    private bool _mpptSelectionIsNull = true;
     private bool _updatingInverterEditor;
     private bool _updatingInverterTabs;
     private bool _skipCloseConfirmation;
@@ -77,7 +76,6 @@ public partial class MainWindow : Window
         ProjectData Project,
         List<string> SelectedPanelIds,
         int SelectedMppt,
-        bool MpptSelectionIsNull,
         int? DrawingMppt,
         List<string> DrawingPanelIds,
         bool SerialRecording,
@@ -155,7 +153,6 @@ public partial class MainWindow : Window
             projectCopy,
             [.. _selectedPanelIds],
             _selectedMppt,
-            _mpptSelectionIsNull,
             _drawingMppt,
             [.. _drawingPanelIds],
             _serialRecording,
@@ -189,7 +186,6 @@ public partial class MainWindow : Window
         _undoHistory.RemoveAt(_undoHistory.Count - 1);
         _project = snapshot.Project;
         _selectedMppt = snapshot.SelectedMppt;
-        _mpptSelectionIsNull = snapshot.MpptSelectionIsNull;
         _drawingMppt = snapshot.DrawingMppt;
         _drawingPanelIds.Clear();
         _drawingPanelIds.AddRange(snapshot.DrawingPanelIds);
@@ -232,12 +228,6 @@ public partial class MainWindow : Window
 
     private void SerialRecordingButton_Click(object sender, RoutedEventArgs e)
     {
-        if (_mpptSelectionIsNull)
-        {
-            UpdateStatus("Seleziona un MPPT prima di registrare i serial number.");
-            return;
-        }
-
         if (_serialRecording)
         {
             StopSerialRecording("Registrazione S/N interrotta.");
@@ -276,8 +266,7 @@ public partial class MainWindow : Window
     {
         SerialRecordingButton.Content = _serialRecording ? "Stop Registrazione S/N" : "Registra S/N";
         SerialRecordingButton.IsEnabled =
-            !_mpptSelectionIsNull &&
-            (_serialRecording || _project.Nets.Any(net => net.Mppt == _selectedMppt));
+            _serialRecording || _project.Nets.Any(net => net.Mppt == _selectedMppt);
     }
 
     private void StopSerialRecording(string message)
@@ -562,20 +551,11 @@ public partial class MainWindow : Window
 
     private void MpptCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_updatingMpptCombo || MpptCombo.SelectedItem is not ComboBoxItem item)
+        if (_updatingMpptCombo || MpptCombo.SelectedItem is not ComboBoxItem { Tag: int mppt })
         {
             return;
         }
 
-        if (!int.TryParse(item.Tag?.ToString(), out var mppt))
-        {
-            _mpptSelectionIsNull = true;
-            UpdateDeleteNetButton();
-            UpdateStatus("Nessun MPPT selezionato.");
-            return;
-        }
-
-        _mpptSelectionIsNull = false;
         _selectedMppt = mppt;
         UpdateDeleteNetButton();
         UpdateStatus($"MPPT {mppt} selezionato.");
@@ -585,15 +565,13 @@ public partial class MainWindow : Window
     {
         _updatingMpptCombo = true;
         MpptCombo.Items.Clear();
-        MpptCombo.Items.Add(new ComboBoxItem { Content = "-", Tag = "" });
-
         for (var mppt = 1; mppt <= _project.MpptCount; mppt++)
         {
             MpptCombo.Items.Add(new ComboBoxItem { Content = $"MPPT {mppt}", Tag = mppt });
         }
 
         _selectedMppt = Math.Clamp(_selectedMppt, 1, _project.MpptCount);
-        MpptCombo.SelectedIndex = _mpptSelectionIsNull ? 0 : _selectedMppt;
+        MpptCombo.SelectedIndex = _selectedMppt - 1;
         _updatingMpptCombo = false;
         MpptCountBox.Text = _project.MpptCount.ToString(CultureInfo.CurrentCulture);
         UpdateDeleteNetButton();
@@ -601,10 +579,9 @@ public partial class MainWindow : Window
 
     private void UpdateDeleteNetButton()
     {
-        var hasSelectedMppt = !_mpptSelectionIsNull;
-        var hasNet = hasSelectedMppt && _project.Nets.Any(net => net.Mppt == _selectedMppt);
+        var hasNet = _project.Nets.Any(net => net.Mppt == _selectedMppt);
         NetModeButton.IsEnabled =
-            _drawingMppt is not null || (_project.Panels.Count > 0 && hasSelectedMppt);
+            _drawingMppt is not null || _project.Panels.Count > 0;
         NetModeButton.Content = _drawingMppt is not null
             ? "Termina net"
             : hasNet
@@ -684,7 +661,6 @@ public partial class MainWindow : Window
         _selectedPanelIds.Clear();
         _selectedPanelId = null;
         _selectedMppt = 1;
-        _mpptSelectionIsNull = true;
         RebuildMpptControls();
         UpdateInverterEditor();
         RowsBox.Text = _project.Rows.ToString(CultureInfo.CurrentCulture);
@@ -1049,12 +1025,6 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_mpptSelectionIsNull)
-        {
-            UpdateStatus("Seleziona un MPPT prima di disegnare una net.");
-            return;
-        }
-
         if (_project.Nets.Any(net => net.Mppt == _selectedMppt))
         {
             DeleteNet_Click(sender, e);
@@ -1120,12 +1090,6 @@ public partial class MainWindow : Window
 
     private void DeleteNet_Click(object sender, RoutedEventArgs e)
     {
-        if (_mpptSelectionIsNull)
-        {
-            UpdateStatus("Seleziona un MPPT prima di eliminare una net.");
-            return;
-        }
-
         var net = _project.Nets.FirstOrDefault(item => item.Mppt == _selectedMppt);
         if (net is null)
         {
@@ -1956,21 +1920,11 @@ public partial class MainWindow : Window
     private void UpdateSelectionUi()
     {
         _selectedPanelId = _selectedPanelIds.Count == 1 ? _selectedPanelIds.Single() : null;
-        if (_selectedPanelId is not null && GetSelectedPanel() is { } selectedPanel)
+        if (_selectedPanelId is not null && GetSelectedPanel()?.Mppt is int mppt)
         {
             _updatingMpptCombo = true;
-            if (selectedPanel.Mppt is int mppt)
-            {
-                _mpptSelectionIsNull = false;
-                _selectedMppt = mppt;
-                MpptCombo.SelectedIndex = mppt;
-            }
-            else
-            {
-                _mpptSelectionIsNull = true;
-                MpptCombo.SelectedIndex = 0;
-            }
-
+            _selectedMppt = mppt;
+            MpptCombo.SelectedIndex = mppt - 1;
             _updatingMpptCombo = false;
             UpdateDeleteNetButton();
         }
@@ -2642,7 +2596,6 @@ public partial class MainWindow : Window
             _selectedPanelIds.Clear();
             _selectedPanelId = null;
             _selectedMppt = 1;
-            _mpptSelectionIsNull = true;
             RebuildMpptControls();
             UpdateInverterEditor();
             RowsBox.Text = _project.Rows.ToString(CultureInfo.CurrentCulture);
@@ -2682,7 +2635,6 @@ public partial class MainWindow : Window
         _selectedPanelIds.Clear();
         _selectedPanelId = null;
         _selectedMppt = 1;
-        _mpptSelectionIsNull = true;
         _serialRecording = false;
         _serialRecordingPanelId = null;
         CancelNetDrawing();
@@ -2754,7 +2706,6 @@ public partial class MainWindow : Window
             _selectedPanelIds.Clear();
             _selectedPanelId = null;
             _selectedMppt = 1;
-            _mpptSelectionIsNull = false;
             CancelNetDrawing();
             _serialRecording = false;
             _serialRecordingPanelId = null;

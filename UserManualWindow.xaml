@@ -45,7 +45,7 @@
         <Border Grid.Row="0" Background="#1E293B" Padding="26,20">
             <StackPanel>
                 <TextBlock Text="Manuale Utente" FontSize="25" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="FV Cad 1.5.7 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
+                <TextBlock Text="FV Cad 1.5.8 · Rilascio 04/12/2026 · Guida pratica alla progettazione e alla gestione del layout"
                            Margin="0,5,0,0" FontSize="13" Foreground="#BFDBFE"/>
             </StackPanel>
         </Border>
@@ -169,7 +169,7 @@
                             <Border Style="{StaticResource HighlightControl}"><TextBlock Text="clic sui pannelli in sequenza"/></Border>
                         </WrapPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource BodyText}"
-                                   Text="Scegli l’MPPT e premi Disegna net MPPT selezionato. Poi clicca i pannelli nell’ordine del collegamento: devono essere almeno due e vengono assegnati all’MPPT selezionato. Il pulsante cambia in Termina net; clicca il pannello finale due volte oppure premi Termina net. Se termini con meno di due pannelli, la modalità si chiude ma la net non viene salvata."/>
+                                   Text="La lista parte da MPPT 1, selezionato inizialmente per ogni inverter. Selezionando un pannello non assegnato, resta selezionato l’MPPT corrente; selezionando un pannello assegnato viene mostrato il suo MPPT. Scegli l’MPPT e premi Disegna net MPPT selezionato. Poi clicca i pannelli nell’ordine del collegamento: devono essere almeno due e vengono assegnati all’MPPT selezionato. Il pulsante cambia in Termina net; clicca il pannello finale due volte oppure premi Termina net. Se termini con meno di due pannelli, la modalità si chiude ma la net non viene salvata."/>
                         <Border Background="#F8FAFC" BorderBrush="#D8E0EA" BorderThickness="1"
                                 CornerRadius="5" Padding="12" Margin="0,10,0,0">
                             <StackPanel>
