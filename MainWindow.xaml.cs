@@ -549,7 +549,7 @@ public partial class MainWindow : Window
             this,
             "FV Cad - Versione 1.5.4\n" +
             "Progettazione di layout fotovoltaici.\n\n" +
-            "Versione in sviluppo\n" +
+            "Data di rilascio: 04/12/2026\n" +
             "Sviluppata da Flavio Carchedi per conto di TecNow Srl.",
             "Informazioni su FV Cad",
             MessageBoxButton.OK,
